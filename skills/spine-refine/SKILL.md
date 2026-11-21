@@ -107,7 +107,9 @@ These rules apply to every step below and override habit.
 ## Output
 
 Save to `.specs/<slug>/sketch.md` and `.specs/<slug>/tasks.md`, or return
-both in the conversation (contract rule 8).
+both in the conversation (contract rule 8). Either way, open the sketch with
+the header block below, keeping the `Status:` line verbatim: the sketch is a
+head start for the spec, not a spec.
 
 ```markdown
 # Spec sketch: <feature>

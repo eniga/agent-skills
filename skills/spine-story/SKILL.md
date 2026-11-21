@@ -106,7 +106,9 @@ Readiness check:
 ## Output
 
 Save to `.specs/<slug>/story.md`, or return it in the conversation (contract
-rule 8).
+rule 8). When returning it in the conversation, the story block below comes
+first, so the first `Status:` a reader meets is the story's own; put any
+process notes after it.
 
 ```markdown
 # Story: <one-line title>

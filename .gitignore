@@ -15,3 +15,6 @@ npm-debug.log*
 .claude/skills/
 .agents/skills/
 .cursor/skills/
+
+# Local agent-tool settings
+.pi/

@@ -173,10 +173,12 @@ Not applicable: PD-<n>: <reason from the index>
 Unreadable: <documents with no parseable header>
 ```
 
-`summary` output: one page with a one-paragraph description, then For, Does,
-Built with (citing the manifest), Run, Test, State, Next, three to five
-sentences on how it works, Sources (documents read, or "none; derived from
-code"), and Disagreements (where docs and code conflict, or "none found").
+`summary` output: one page with a one-paragraph description, then the
+labelled lines `**For:**`, `**Does:**`, `**Built with:**` (citing the
+manifest), `**Run:**`, `**Test:**`, `**State:**`, `**Next:**`, three to five
+sentences on how it works, `**Sources:**` (documents read, or "none; derived
+from code"), and `**Disagreements:**` (where docs and code conflict, or "none
+found"). Use these exact bold labels, so readers can scan them.
 
 ## Verification
 

@@ -116,7 +116,9 @@ These rules apply to every step below and override habit.
 ## Output
 
 Append to `## Change log` in `.specs/<slug>/spec.md`, or give it in the
-conversation and the PR body (contract rule 8).
+conversation and the PR body (contract rule 8). Either way, open with the
+header block below and keep every `>` line, including `Type:` and
+`Approved by:`.
 
 ```markdown
 ### AM-<n>: <short title>

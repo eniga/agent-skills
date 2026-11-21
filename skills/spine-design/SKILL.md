@@ -77,9 +77,10 @@ These rules apply to every step below and override habit.
    is judged and how much it weighs. Always include fit with the existing
    architecture and size of change. Include security and operability when
    the decision touches data, trust boundaries, or production.
-4. **List at least two real options.** One must be the cheap one: do nothing,
-   keep the current design, or reuse what already exists here. State each
-   option's strongest argument as its supporter would.
+4. **List at least two real options,** each under its own `### <letter>:
+   <name>` heading. One must be the cheap one: do nothing, keep the current
+   design, or reuse what already exists here. State each option's strongest
+   argument as its supporter would.
 5. **Evaluate every option against every criterion.** Give evidence: a
    benchmark, a documented limit, a similar system, a prototype. Mark every
    judgement that rests on assumption. If a critical one does, stop: list
@@ -110,7 +111,8 @@ These rules apply to every step below and override habit.
 Save it where the project already keeps designs: `.specs/<slug>/design.md`,
 or `docs/decisions/AD-<n>-<slug>.md` for a repository-wide decision. If
 neither folder exists, return it in the conversation and create no folder
-(contract rule 8).
+(contract rule 8). Either way, open with the header block below and keep
+`Status: Proposed`: only a person other than the author may change it.
 
 ```markdown
 # AD-<n>: <the choice made>
@@ -166,7 +168,8 @@ neither folder exists, return it in the conversation and create no folder
 
 - [ ] The problem names no solution or technology.
 - [ ] Criteria were written before the options, each with how it is judged.
-- [ ] At least two real options, including the cheap one.
+- [ ] At least two real options, each under its own `###` heading, including
+      the cheap one.
 - [ ] Every evaluation cell marks evidence or assumption.
 - [ ] "What we give up" is specific.
 - [ ] Consequences and the reversal condition and cost are stated.

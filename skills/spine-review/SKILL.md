@@ -114,17 +114,17 @@ These rules apply to every step below and override habit.
 ## Rules
 
 - Review the change, not the repository. Untouched code is out of scope
-  unless the change breaks it.
+  unless the change breaks it. Behavior matching how untouched code already
+  works and breaking no requirement is a note at most, not a Major, unless
+  it copies a security flaw into new code: that is a new hole.
 - A Blocker or Major names a concrete case, "this input gives this wrong
   result", or a rule, confirmed by rereading the lines. No case, no finding.
 - Do not inflate nits to Blockers or soften Blockers to notes.
 - "The tests pass" is not the proof check. Check what they assert.
-- Suggest the fix; do not apply it. A review that edits is no longer
-  independent.
-- Findings on new code, or code it breaks. A finding without a location is
+- Suggest the fix; do not apply it. A review that edits is not independent.
+- Findings on new code, or code it breaks; a finding without a location is
   a note. Suggest a simpler shape; do not demand a rewrite for taste.
-- A settled finding stays settled. A fixed one is checked again, never
-  assumed.
+- A settled finding stays settled. A fixed one is checked again.
 
 ## Output
 

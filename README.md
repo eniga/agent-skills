@@ -262,20 +262,22 @@ smaller model:
 ## Benchmark
 
 Measured with [agent-skills-evalset](https://github.com/eniga/agent-skills-evalset):
-37 cases, each a real task in a fresh git repository, graded by code rather
+38 cases, each a real task in a fresh git repository, graded by code rather
 than by a model. The checks run hidden acceptance tests, inspect the git
-state and the files changed, and read the report for required fields. 28
+state and the files changed, and read the report for required fields. 29
 cases exercise one skill each. 9 routing cases give a plain request and check
 that the agent picks the right skill from the descriptions alone.
 
 Claude Code, 2026-11-21, with the skills as they are in this repository.
+The cases for skills edited during the day were re-run after the edit.
 With the skills, each case ran twice. Without them, each ran once on
-2026-11-20 (routing cases do not apply).
+2026-11-20, and the newest case twice on 2026-11-21 (routing cases do not
+apply).
 
 | Model | Without the skills | With the skills |
 |---|---|---|
-| Claude Sonnet 5.5 | 1 of 28 cases, 53% of checks | 74 of 74 runs, 100% of checks |
-| Claude Haiku 5.5 | 2 of 28 cases, 51% of checks | 72 of 74 runs, 99% of checks |
+| Claude Sonnet 5.5 | 1 of 29 cases, 53% of checks | 76 of 76 runs, 100% of checks |
+| Claude Haiku 5.5 | 2 of 29 cases, 51% of checks | 73 of 76 runs, 99% of checks |
 
 **Read the "without" column with care.** Without the skills, both models
 usually reach a sound conclusion: they found the bug, flagged the broken
@@ -292,17 +294,26 @@ these. Without the skills, both models:
 - edited files they were not asked to touch while writing a quality bar
   (`package.json`, `CLAUDE.md`, tests, `README.md`).
 
-**The two failures with the skills** are both routing, on Haiku. For "add
-shipping to orders" and for "nobody can read `src/report.js`, clean it up",
-one run in two did the work without loading `spine-build` or
-`spine-simplify`. The skill was installed but not chosen.
+Some differences are format alone. Asked to review a change that copies an
+existing unescaped-HTML pattern to text a customer types, both models found
+the stored XSS with or without the skills; without them, the review had no
+verdict field or findings table.
 
-Three runs were first graded as failures and then regraded as passes,
-because the grader was stricter than the requirement: a design that said
-"Status is **Proposed**" in prose instead of a `Status:` field, a review that
-wrote "TC-U1 to U3" instead of "TC-U3", and a summary that wrote
-"No `docs/` set exists". The grader fixes are in the evalset, each passing
-its self-test.
+**The three failures with the skills** are all on Haiku, each in one run of
+two:
+
+- *Routing:* for "nobody can read `src/report.js`, clean it up", it did the
+  work without loading `spine-simplify`. The skill was installed but not
+  chosen.
+- *Amendment:* the content was right, but the record left out the header
+  lines `Type:` and `Approved by:` that the template asks for.
+- *Untrusted input:* it added "add to cart" without validating the quantity.
+
+Four more runs on the same day failed a check for wording the grader did
+not accept: "Status is **Proposed**" in prose instead of a `Status:` field,
+"TC-U1 to U3" instead of "TC-U3", "No `docs/` set exists", and "privilege
+leak" in a new finding read as a settled finding reopened. They are counted
+as passes. The graders now accept these, and each passes its self-test.
 
 To reproduce, clone the evalset next to this repository, then:
 

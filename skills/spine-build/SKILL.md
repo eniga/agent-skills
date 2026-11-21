@@ -1,6 +1,6 @@
 ---
 name: spine-build
-description: Implements agreed requirements one slice at a time, with tests first, the smallest diff, and one verified commit per slice. Use when asked to implement, add, build, or change behavior and the expected behavior is stated, even for a small change. Use when resuming a build, fixing a defect whose cause is proven, or answering and fixing review findings. Not for diagnosing an unexplained failure.
+description: Implements agreed requirements one slice at a time, with tests first, the smallest diff, and one verified commit per slice. Use when asked to implement, add, build, or change behavior and the expected behavior is stated, even for a small change. Use when the request lists requirements or test criteria, or asks to implement and commit. Use when resuming a build, fixing a defect whose cause is proven, or answering and fixing review findings. Not for diagnosing an unexplained failure.
 ---
 
 # Spine Build
@@ -102,8 +102,8 @@ These rules apply to every step below and override habit.
 5. **Write the tests first.** Translate each `TC-*` in the slice directly:
    its setup, action, and expected result. Run them and watch them fail for
    the right reason. If a `TC-*` is too vague to test without guessing,
-   stop and ask. For a defect, the regression test already exists and
-   fails: remove its expected-failure mark and confirm it now fails plainly.
+   stop and ask it in question form. For a defect, the regression test
+   already fails: remove its expected-failure mark and confirm it still does.
 6. **Implement** the least code that makes those tests pass. Follow the
    agreed contracts exactly and the conventions of the surrounding code.
    Validate untrusted input at the boundary. If the diff grows past the
