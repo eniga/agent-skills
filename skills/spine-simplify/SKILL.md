@@ -91,16 +91,11 @@ These rules apply to every step below and override habit.
 
 ## Rules
 
-- Public signatures, return values, errors, and side effects stay exactly
-  the same. Callers must not need to change.
 - An edit that changes behavior is not simplification. Stop and report it as
   a defect or a new requirement.
-- Never edit a test to make the simplified code pass.
 - Prefer the boring version a new reader understands in one pass. Shorter is
   not clearer.
 - Rename before you restructure. A better name is often the whole fix.
-- Extract shared code only for the same knowledge repeated three times. Code
-  that merely looks alike stays separate.
 - Stay inside the target the user named. Similar code elsewhere is a
   follow-up.
 - If the target is too large for one session, simplify the worst part and

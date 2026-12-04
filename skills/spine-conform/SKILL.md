@@ -9,8 +9,7 @@ description: Checks a diff against its agreed requirements and returns a conform
 
 Answer one question: **does the diff implement what was agreed, no more and
 no less?** The output is a matrix with one row per requirement, each
-pointing at lines. This pass does not judge code quality and never edits
-the diff.
+pointing at lines.
 
 ## When to Use
 
@@ -110,7 +109,6 @@ These rules apply to every step below and override habit.
 
 ## Rules
 
-- One row per `R-*`, no exceptions. A missing row is a failed check.
 - Implemented means a file and lines. If you cannot point, it is Cannot
   verify.
 - There is no "mostly implemented". Partial names the missing part.

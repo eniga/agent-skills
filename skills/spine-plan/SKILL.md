@@ -8,8 +8,7 @@ description: Turns agreed requirements into ordered build slices with files, che
 ## Overview
 
 Decide the build order and how each step is checked. **Every slice delivers
-a requirement end to end and has a checkpoint command.** The plan says what
-order and how to verify; it does not say how to write the code.
+a requirement end to end and has a checkpoint command.**
 
 ## When to Use
 
@@ -87,7 +86,7 @@ These rules apply to every step below and override habit.
    public interface, auth, or permission change), state what can still be
    rolled back at that point. Say when a slice makes rollback harder.
 8. **Write the plan** using Output and name the first slice.
-9. **Report.** Do not build.
+9. **Report.**
 
 ## Rules
 
@@ -95,8 +94,8 @@ These rules apply to every step below and override habit.
 - A checkpoint without a command is not a checkpoint.
 - Checkpoints are cumulative. A green slice on a red suite is red.
 - Start at the dependency root, not at the easiest file.
-- The plan is reviewable in five minutes without opening the code.
-- Never plan against a Draft spec or an unconfirmed list.
+- The plan names files, order, and commands. It holds no code or
+  pseudo-code: how to write the code is decided when the slice is built.
 
 ## Output
 
@@ -145,4 +144,4 @@ Start with **SL-1**: <what it builds and why it is safe to begin there>.
 - [ ] Parallel slices share no dependency and no file.
 - [ ] Migrations are separate slices with up, down, and data checks.
 - [ ] The risk table gives the rollback position per risky slice.
-- [ ] The plan names the first slice. No code was written.
+- [ ] The plan names the first slice and contains no code or pseudo-code.

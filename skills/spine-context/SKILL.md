@@ -7,9 +7,9 @@ description: Maps how a repository actually works, with every fact citing a file
 
 ## Overview
 
-Build a verified map of the repository before deciding anything against it.
-**A fact cites a file, or it is an assumption.** The map is read-only: it
-records hazards and does not fix them.
+Build a verified map of the repository before deciding anything against it,
+as deep as that decision needs. **Docs and a familiar framework are claims to
+check; only a file read or a command run here is a fact.**
 
 ## When to Use
 
