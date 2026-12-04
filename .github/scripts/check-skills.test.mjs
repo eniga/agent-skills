@@ -12,9 +12,11 @@ const run = promisify(execFile);
 const SCRIPT = join(import.meta.dirname, "check-skills.mjs");
 
 // A minimal skill that passes every check, each section at its smallest
-// budget (docs/skill-anatomy.md).
+// budget (docs/skill-anatomy.md), so "a valid skill passes" pins every floor
+// from above and the "below its floor" tests pin it from below.
 const STEPS = ["1. Read.", "2. Plan.", "3. Do.", "4. Check.", "5. Write.", "6. Report."];
-function validSkill(name, { process = STEPS } = {}) {
+const FLOOR_STEPS = STEPS.slice(0, 4);
+function validSkill(name, { process = FLOOR_STEPS } = {}) {
   return [
     "---",
     `name: ${name}`,
@@ -24,7 +26,6 @@ function validSkill(name, { process = STEPS } = {}) {
     "## Overview",
     "",
     "Body.",
-    "It does one thing.",
     "**It never does two.**",
     "",
     "## When to Use",
@@ -37,7 +38,6 @@ function validSkill(name, { process = STEPS } = {}) {
     "|---|---|---|",
     "| A | here | stop |",
     "| B | there | proceed |",
-    "| C | anywhere | ask |",
     "",
     "## Operating contract",
     "",
@@ -52,8 +52,6 @@ function validSkill(name, { process = STEPS } = {}) {
     "- one",
     "- two",
     "- three",
-    "- four",
-    "- five",
     "",
     "## Output",
     "",
@@ -64,8 +62,6 @@ function validSkill(name, { process = STEPS } = {}) {
     "- [ ] a",
     "- [ ] b",
     "- [ ] c",
-    "- [ ] d",
-    "- [ ] e",
     "- [ ] done",
   ].join("\n");
 }
@@ -255,19 +251,32 @@ test("a named and shipped references file passes", async () => {
 });
 
 test("a section over its budget fails", async () => {
-  const text = validSkill("spine-foo").replace("- [ ] done", Array(6).fill("- [ ] more").join("\n"));
+  const text = validSkill("spine-foo").replace("- [ ] done", Array(8).fill("- [ ] more").join("\n"));
   const { status, stderr } = await runChecker({ "spine-foo": text });
   assert.equal(status, 1);
-  assert.match(stderr, /Verification boxes is 11 \(budget 6 to 10\)/);
+  assert.match(stderr, /Verification boxes is 11 \(budget 4 to 10\)/);
 });
 
 test("too few process steps fails", async () => {
   const { status, stderr } = await runChecker({
-    "spine-foo": validSkill("spine-foo", { process: STEPS.slice(0, 5) }),
+    "spine-foo": validSkill("spine-foo", { process: STEPS.slice(0, 3) }),
   });
   assert.equal(status, 1);
-  assert.match(stderr, /Process steps is 5 \(budget 6 to 12\)/);
+  assert.match(stderr, /Process steps is 3 \(budget 4 to 12\)/);
 });
+
+for (const [section, drop, message] of [
+  ["Overview", "**It never does two.**\n", /Overview length in lines is 1 \(budget 2 to 6\)/],
+  ["Inputs", "| B | there | proceed |\n", /Inputs rows is 1 \(budget 2 to 6\)/],
+  ["Rules", "- three\n", /Rules bullets is 2 \(budget 3 to 8\)/],
+  ["Verification", "- [ ] c\n", /Verification boxes is 3 \(budget 4 to 10\)/],
+]) {
+  test(`${section} below its floor fails`, async () => {
+    const { status, stderr } = await runChecker({ "spine-foo": validSkill("spine-foo").replace(drop, "") });
+    assert.equal(status, 1);
+    assert.match(stderr, message);
+  });
+}
 
 test("a multi-mode skill is budgeted per mode", async () => {
   const modes = ["### Mode: a", "", ...STEPS, ...STEPS.slice(0, 6).map((s, i) => `${i + 7}.${s.slice(2)}`), "", "### Mode: b", "", "1. Read.", "2. Report."];
