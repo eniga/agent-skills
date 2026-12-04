@@ -74,9 +74,10 @@ These rules apply to every step below and override habit.
    consistency, failure modes, security and compliance, team skill,
    operating cost, deadline.
 3. **Write three to six decision criteria, before any option.** Say how each
-   is judged and how much it weighs. Always include fit with the existing
-   architecture and size of change. Include security and operability when
-   the decision touches data, trust boundaries, or production.
+   is judged and its weight; weights sum to 100. Always include fit with the
+   existing architecture and size of change. Include security and
+   operability when the decision touches data, trust boundaries, or
+   production.
 4. **List at least two real options,** each under its own `### <letter>:
    <name>` heading. One must be the cheap one: do nothing, keep the current
    design, or reuse what already exists here. State each option's strongest
@@ -165,7 +166,8 @@ neither folder exists, return it in the conversation and create no folder
 ## Verification
 
 - [ ] The problem names no solution or technology.
-- [ ] Criteria were written before the options, each with how it is judged.
+- [ ] Criteria were written before the options, each with how it is judged
+      and a weight; the weights sum to 100.
 - [ ] At least two real options, each under its own `###` heading, including
       the cheap one.
 - [ ] Every evaluation cell marks evidence or assumption.

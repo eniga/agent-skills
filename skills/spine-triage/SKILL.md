@@ -78,9 +78,9 @@ These rules apply to every step below and override habit.
    | 2 | User story complete | Role, capability, and outcome are specific. |
    | 3 | Criteria exist | At least one acceptance criterion. |
    | 4 | Criteria testable | Each is Given/When/Then with concrete values. |
-   | 5 | Failure and misuse covered | A criterion covers a likely failure, and the denied case when auth, money, or personal data is involved. |
+   | 5 | Failure and misuse covered | A criterion covers a likely failure, and the denied case when auth, permissions, money, or personal data is involved. |
    | 6 | Non-goals present | At least one plausible non-goal. |
-   | 7 | No implementation | No stack, endpoints, or data models outside Context. |
+   | 7 | No implementation | No stack, endpoints, data models, or file paths outside Context. |
    | 8 | Context sufficient | A spec author can name the systems touched and the constraints. |
    | 9 | Questions bounded | Each open question has an owner or a default. |
    | 10 | Size plausible | Fits one iteration, or is explicitly split. |
