@@ -89,7 +89,7 @@ These rules apply to every step below and override habit.
    | Area | Look for |
    |---|---|
    | Correctness | Does what the requirement says, including failure paths and edge values (empty, zero, last item, rounding, time zones). A fix made in one caller while the shared code stays broken. |
-   | Security | Unvalidated input, injection, missing or wrong authorization, secrets in code or logs, unsafe deserialization, weak crypto, sensitive data exposed. Untrusted data written into another format without encoding: HTML, SQL, shell, CSV opened in a spreadsheet. |
+   | Security | Unvalidated input, injection, missing or wrong authorization, secrets in code or logs, unsafe deserialization, weak crypto, sensitive data exposed. Untrusted data written into another format without encoding: HTML, SQL, shell, and CSV opened in a spreadsheet, where a value starting with `=`, `+`, `-`, or `@` runs as a formula (formula injection) unless it is prefixed or quoted. |
    | Supply chain | New or upgraded dependencies: needed, pinned, maintained, licence. CI, build, or infrastructure changes: permissions and secrets. |
    | Contracts | Callers of every changed function, type, endpoint, or schema still work. Flag narrower inputs, changed outputs, new errors, new side effects. |
    | Regressions and data | Existing behavior broken; migrations reversible; schema changes coordinated. |
