@@ -75,10 +75,11 @@ These rules apply to every step below and override habit.
    what you tried and stop. If it is intermittent, record the rate: n
    failures in m runs.
 3. **Capture it as a failing test** at the lowest level that shows it. Watch
-   it fail with a message that describes the real gap. Unless the fix
-   follows on the same branch, mark it expected-failure citing `D-<n>`, so it
-   still runs: `xfail`, `test.fails`, or `node:test`'s `{ todo }` or
-   `{ expectFailure }`. Never skip or disable it: a skipped test proves nothing.
+   it fail with a message that describes the real gap. Then mark it
+   expected-failure citing `D-<n>`, so it still runs and the suite stays
+   green until the fix removes the mark: `xfail`, `test.fails`, or in
+   `node:test`, `test("<name>", { todo: "D-<n>" }, fn)`. Never skip or
+   disable it: a skipped test proves nothing.
 4. **Localize it.** Use the cheapest of:
    - bisect the input: which argument or record triggers it;
    - bisect the path: the first point where a value is already wrong;
@@ -169,7 +170,8 @@ Code defect | Specification defect | Test defect, because <why>
 - [ ] The gap states expected and actual, both concrete.
 - [ ] The reproduction command and output are recorded, or non-reproduction
       is reported.
-- [ ] A test fails because of this defect and was seen failing.
+- [ ] A test fails because of this defect, was seen failing, and is
+      marked expected-failure citing `D-<n>`, so the suite still passes.
 - [ ] Every hypothesis is recorded with its check and result.
 - [ ] The cause names a location and explains symptom, conditions, and rate.
 - [ ] The defect is classified and the blast radius was searched.
