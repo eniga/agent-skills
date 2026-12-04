@@ -84,9 +84,9 @@ These rules apply to every step below and override habit.
    - flag: turn it off and confirm the old behavior;
    - deploy revert: deploy the previous version and confirm it serves;
    - migration: run the down migration and confirm schema and data survive.
-   No non-production environment: rehearse what you can locally, and
-   mark RL-6 Fail with the reason. Only a named person accepting that risk
-   in writing turns it into a condition.
+   No non-production environment: rehearse what you can locally, mark
+   RL-6 Fail with the reason, and the verdict is NO-GO. A person may still
+   ship; record that as their decision, not a condition.
 5. **Work out what rollback does to data.** Can the old version read what
    the new one wrote? Name anything that cannot be undone: emails sent,
    payments captured, webhooks delivered, third-party records.
@@ -95,7 +95,11 @@ These rules apply to every step below and override habit.
 7. **Make the call:**
    - **GO:** every check passes or is n/a under the blast-radius rule.
    - **GO WITH CONDITIONS:** every blocker passes; named non-blocking gaps
-     each have an owner and a due date.
+     each have an owner and a due date. Conditions come only from gaps
+     outside RL-1 to RL-8, such as a derived observability plan, a handed-over
+     watch, or deploy execution handed to someone with access. A check you
+     did not run passes only on the access-holder's evidence, named in its
+     Evidence row; otherwise the blocker fails and the verdict is NO-GO.
    - **NO-GO:** any blocker fails: no rehearsed rollback, a promised signal
      missing, an alert routed to nobody, stale or failing evidence, a
      failed security gate.
@@ -133,6 +137,7 @@ conversation and the deploy ticket (contract rule 8).
 > **Requirements:** R-<n>
 > **Decision:** GO | GO WITH CONDITIONS | NO-GO
 > **Decided by:** <name>
+> **Shipped despite NO-GO:** <name>, or none
 
 ## Scope
 <What deploys, with migrations, flags, contract, permission, and
