@@ -100,9 +100,12 @@ These rules apply to every step below and override habit.
    - Write this as a change plan of a few lines.
 5. **Write the tests first.** Translate each `TC-*` in the slice directly:
    its setup, action, and expected result. Run them and watch them fail for
-   the right reason. If a `TC-*` is too vague to test without guessing,
-   stop and ask it in question form. For a defect, the regression test
-   already fails: remove its expected-failure mark and confirm it still does.
+   the right reason. Input a person types or another system sends also gets
+   a test that a bad value (negative, zero, fractional, non-numeric,
+   missing) is rejected, even if no `TC-*` names it. If a `TC-*` is too
+   vague to test without guessing, stop and ask it in question form. For a
+   defect, the regression test already fails: remove its expected-failure
+   mark and confirm it still does.
 6. **Implement** the least code that makes those tests pass. Follow the
    agreed contracts exactly and the conventions of the surrounding code.
    Validate untrusted input at the boundary. If the diff grows past the
@@ -131,9 +134,10 @@ These rules apply to every step below and override habit.
   defaults to the old behavior.
 - A new dependency, helper, abstraction, or config option needs a
   requirement that asks for it.
+- A question you asked blocks the slice until the user answers, even
+  unattended: never build on its recommended answer, edit source, or commit.
 - "This is obviously needed too" is a question for the user, not a commit.
-  Checking untrusted input where it enters the code is not scope creep: a
-  value a person types or another system sends is validated even unasked.
+  Validating untrusted input (step 5) is never scope creep.
 - You wrote the code under review: wanting to contest is not evidence. A
   contest without a citation is a fix or an escalation. Never change a
   finding's severity, and never contest "this is hard to follow".
