@@ -41,18 +41,19 @@ All eight are required, in this order, with these exact headings **(CI)**.
 Headings inside code fences are template content and do not count. Every
 budget below is checked **(CI)**, counting non-blank lines outside code
 fences. A skill with several modes puts each mode's steps under its own
-`### Mode: <name>` heading, and the step budget (at most 12) applies to each.
+`### Mode: <name>` heading; only the maximum (12) applies to each, so a mode
+may have as few as one step.
 
 | Section | Contains | Budget |
 |---|---|---|
-| `## Overview` | What the skill does and its one defining rule in bold. | 3 to 6 lines |
+| `## Overview` | What the skill does and its one defining rule in bold. | 2 to 6 lines |
 | `## When to Use` | Triggers as bullets, then `**Not for:**` exclusions. | 1 to 9 lines |
-| `## Inputs` | Table: input, where, **if missing**. The third column says to stop (and what to ask) or how to proceed without it. | 3 to 6 rows |
+| `## Inputs` | Table: input, where, **if missing**. The third column says to stop (and what to ask) or how to proceed without it. | 2 to 6 rows |
 | `## Operating contract` | The shared rules. Never edited by hand (see below). | fixed |
-| `## Process` | Numbered steps. Each step is one action the agent can do and check. | 6 to 12 steps |
-| `## Rules` | Hard rules as short bullets: what never happens, and the common excuse each one closes. | 5 to 8 bullets |
+| `## Process` | Numbered steps. Each step is one action the agent can do and check. | 4 to 12 steps |
+| `## Rules` | Hard rules as short bullets: what never happens, and the common excuse each one closes. | 3 to 8 bullets |
 | `## Output` | Where the result goes, then the exact template in a code fence. | as needed |
-| `## Verification` | Exit checklist. Each box is checkable from evidence. | 6 to 10 boxes |
+| `## Verification` | Exit checklist. Each box is checkable from evidence. | 4 to 10 boxes |
 
 `SKILL.md` is 200 lines at most **(CI)**. Move a template longer than about
 80 lines into `references/` and load it only at the step that needs it.

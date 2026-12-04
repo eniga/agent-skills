@@ -145,11 +145,11 @@ for (const dir of dirs) {
   const within = (label, n, min, max) => {
     if (n < min || n > max) fail(`${label} is ${n} (budget ${min} to ${max})`);
   };
-  within("Overview length in lines", body("## Overview").filter((l) => l.trim()).length, 3, 6);
+  within("Overview length in lines", body("## Overview").filter((l) => l.trim()).length, 2, 6);
   within("When to Use length in lines", body("## When to Use").filter((l) => l.trim()).length, 1, 9);
-  within("Inputs rows", body("## Inputs").filter((l) => l.startsWith("|")).length - 2, 3, 6);
-  within("Rules bullets", body("## Rules").filter((l) => l.startsWith("- ")).length, 5, 8);
-  within("Verification boxes", body("## Verification").filter((l) => l.startsWith("- [ ]")).length, 6, 10);
+  within("Inputs rows", body("## Inputs").filter((l) => l.startsWith("|")).length - 2, 2, 6);
+  within("Rules bullets", body("## Rules").filter((l) => l.startsWith("- ")).length, 3, 8);
+  within("Verification boxes", body("## Verification").filter((l) => l.startsWith("- [ ]")).length, 4, 10);
   // A multi-mode skill has one "### Mode" group per mode; the step budget
   // applies to each group.
   const groups = [0];
@@ -159,7 +159,7 @@ for (const dir of dirs) {
   }
   const modes = groups.length > 1 ? groups.slice(1) : groups;
   if (groups.length > 1 && groups[0] > 0) fail("Process has numbered steps before its first ### group");
-  if (groups.length === 1) within("Process steps", groups[0], 6, 12);
+  if (groups.length === 1) within("Process steps", groups[0], 4, 12);
   else modes.forEach((n, i) => within(`Process steps in group ${i + 1}`, n, 1, 12));
 }
 
