@@ -9,8 +9,7 @@ description: Writes a pull request description that traces each requirement to i
 
 Write a PR description a reviewer can trust without re-deriving it. **The
 traceability table is the description: every requirement mapped to commit,
-test, and evidence that covers the latest commit.** This skill opens or
-updates the PR and never merges it.
+test, and evidence that covers the latest commit.**
 
 ## When to Use
 
@@ -103,8 +102,6 @@ These rules apply to every step below and override habit.
   silently.
 - Open items are listed with owners. Never hidden in prose.
 - If the diff changed after the description was written, regenerate it.
-- Evidence older than the latest commit is not evidence, however small the
-  last change.
 - Copy the test verdict; never soften it. Any failing test makes it Not
   proven. If your own run disagrees with the evidence, report both.
 - Never merge, and never mark the PR approved.

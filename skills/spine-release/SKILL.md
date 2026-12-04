@@ -93,7 +93,7 @@ These rules apply to every step below and override habit.
 6. **Define the watch before deploying:** the signals, their normal values,
    the threshold that triggers rollback, and the window.
 7. **Make the call:**
-   - **GO:** every check passes.
+   - **GO:** every check passes or is n/a under the blast-radius rule.
    - **GO WITH CONDITIONS:** every blocker passes; named non-blocking gaps
      each have an owner and a due date.
    - **NO-GO:** any blocker fails: no rehearsed rollback, a promised signal
@@ -108,14 +108,15 @@ These rules apply to every step below and override habit.
 
 ## Rules
 
-- Rehearse the rollback. Reading the plan is not rehearsing it.
 - An alert that exists but pages nobody fails the check.
 - A blocker never becomes a condition or a follow-up.
 - "Ship it and watch closely" does not replace a rollback.
 - Watch thresholds are numbers set before deploy, never "keep an eye on
   it".
 - "Nothing changed" during the watch is a result. Record it.
-- Scale the checks to the blast radius, not to the size of the diff.
+- Scale the checks to the blast radius, not to the size of the diff. A
+  check is n/a only when the release has nothing it applies to, and its
+  Evidence says what is absent. The rollback check is never n/a.
 - You never decide GO alone and never deploy to production without explicit
   approval.
 
@@ -177,6 +178,7 @@ configuration changes called out.>
       alert has a named recipient.
 - [ ] The rollback was run, not read, and its duration is recorded.
 - [ ] Data consequences are stated, including what cannot be undone.
+- [ ] Every n/a check names what the release lacks for it to apply.
 - [ ] Watch signals and thresholds were written before deploy.
 - [ ] The decision names a person, and no blocker was downgraded.
 - [ ] The watch window was observed and the outcome recorded.

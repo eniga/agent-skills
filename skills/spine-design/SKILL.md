@@ -97,14 +97,12 @@ These rules apply to every step below and override habit.
 
 ## Rules
 
-- Criteria come first. Criteria written after the options only justify the
-  favourite.
+- Criteria written after the options only justify the favourite.
 - A straw man is not an option. If you cannot argue for it, you have not
   understood it.
 - "What we give up" is never "none".
 - Non-functional requirements are numbers, never adjectives.
 - A prototype answers one named question. It is not the decision.
-- The status stays Proposed until someone other than the author accepts it.
 
 ## Output
 

@@ -8,9 +8,7 @@ description: Implements agreed requirements one slice at a time, with tests firs
 ## Overview
 
 Build the plan one slice at a time: tests, then code, then a verified
-commit. **Tests come from the written test criteria, not from finished code,
-and every changed line traces to a requirement.** The best diff is the
-smallest one that satisfies the slice without breaking any caller.
+commit. **Tests come from the written test criteria, not from finished code.**
 
 ## When to Use
 
@@ -29,7 +27,7 @@ cause is unknown (find the cause first); a one-line fix with an obvious test
 
 | Input | Where | If missing |
 |---|---|---|
-| Agreed requirements `R-*`, `TC-*`, contracts | `.specs/<slug>/spec.md`, or the conversation | Restate the request as numbered `R-*` and `TC-*`, marked context-sourced, and get them confirmed before writing any test. Stop if no expectations exist anywhere. |
+| Agreed requirements `R-*`, `TC-*`, non-goals `NG-*`, amendments `AM-*`, contracts | `.specs/<slug>/spec.md` and its change log, or the conversation | Restate the request as numbered `R-*` and `TC-*`, marked context-sourced, and get them confirmed before writing any test. Stop if no expectations exist anywhere, if the spec is Draft, or if an `AM-*` that touches this slice is PENDING. |
 | Slice order `SL-*` and checkpoints | `.specs/<slug>/plan.md`, or the conversation | One slice: treat the change as `SL-1`. More: stop and get the order decided. |
 | Defect record `D-*` | `.specs/<slug>/defects/D-<n>.md`, or the conversation | Proceed without it. If given, the fix is one slice, its regression test is the `TC-*`, and its expected behavior is the `R-*`. No cause proven: stop. |
 | Review findings | review report, PR comments, or the conversation | Proceed without them. If given, answer every one (step 2) before editing. |
@@ -71,9 +69,10 @@ These rules apply to every step below and override habit.
 
 ## Process
 
-1. **Read** the requirements, contracts, slice order, and `CONSTRAINTS.md`.
-   Confirm the requirements are agreed. When resuming, find the last
-   `SL-<n>` in `git log` and start at the next one.
+1. **Read** the requirements, non-goals, contracts, slice order, and
+   `CONSTRAINTS.md`. Confirm the requirements are agreed; where an approved
+   `AM-*` changes an `R-*` or `TC-*`, build its After text. When resuming,
+   find the last `SL-<n>` in `git log` and start at the next one.
 2. **Answer review findings,** if any, before editing. Give each one answer:
    - **Fix:** the finding is right. The fix is a slice, tested first like
      any other, and its commit names the finding.
@@ -108,14 +107,15 @@ These rules apply to every step below and override habit.
    agreed contracts exactly and the conventions of the surrounding code.
    Validate untrusted input at the boundary. If the diff grows past the
    change plan, stop and re-plan or ask.
-7. **Run the checkpoint:**
+7. **Run the checkpoint.** A red one stops the build:
    - the slice's new tests;
    - the earlier slices' tests and the regression command;
    - format, lint, type, and security gates that apply;
    - the manual check, if the checkpoint names one.
 8. **Review your own diff.** Every hunk traces to an `R-*` of this slice or
-   to plumbing it needs. Revert anything else. Remove debug output. Confirm
-   no secret, credential, or personal data is in the code or the tests.
+   to plumbing it needs, and none builds an `NG-*`. Revert anything else.
+   Remove debug output. Confirm no secret, credential, or personal data is
+   in the code or the tests.
 9. **Commit the slice alone.** When a plan file is kept, append the slice
    record first so it ships in the same commit.
 10. **Repeat** from step 3 until every slice is done, then report. A green
@@ -123,14 +123,10 @@ These rules apply to every step below and override habit.
 
 ## Rules
 
-- Tests before code. A test that passes before the code exists tests
-  nothing.
+- A test that passes before the code exists tests nothing.
 - Never weaken an assertion, skip a test, or mock the thing under test to
-  get green. If the code cannot meet the requirement, the code or the
-  requirement is wrong.
-- If the requirements turn out wrong, stop. A draft is corrected. Agreed
-  requirements change only by a recorded, re-approved amendment.
-- One slice, one commit, one checkpoint. A red checkpoint stops the build.
+  get green. If the requirements turn out wrong, stop: a draft is corrected,
+  and agreed requirements change only by a recorded, re-approved amendment.
 - Changing existing behavior that is live goes behind the agreed flag, or
   defaults to the old behavior.
 - A new dependency, helper, abstraction, or config option needs a
@@ -187,7 +183,7 @@ Per slice:
 - [ ] No assertion was weakened, skipped, or mocked around.
 - [ ] Existing callers work unchanged, or the contract change was approved.
 - [ ] Every hunk traces to the slice's `R-*` or required plumbing, and none
-      adds a secret or debug output.
+      builds an `NG-*` or adds a secret or debug output.
 - [ ] The checkpoint passed: new tests, regression, gates, manual check.
 - [ ] One commit, carrying `SL-<n>` and `R-<n>`, or `D-<n>` for a defect fix.
 

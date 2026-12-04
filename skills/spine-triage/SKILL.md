@@ -8,8 +8,7 @@ description: Judges whether a story is ready to size and specify, and returns Re
 ## Overview
 
 Decide whether a story is ready, and if not, list exactly what is missing.
-**Triage judges; it does not repair.** The output is a verdict and a ranked
-gap list, never a rewritten story.
+**Triage judges; it does not repair.**
 
 ## When to Use
 
@@ -89,8 +88,9 @@ These rules apply to every step below and override habit.
 4. **Rank the gaps** by what they block: a failed restatement first, then
    criteria, then scope and non-goals, then context, then size.
 5. **Decide the verdict:**
-   - **Ready:** every applicable check passes.
-   - **Not ready:** a check fails and the team can fix it.
+   - **Ready:** the restatement matches and every applicable check passes,
+     so the gap list is empty.
+   - **Not ready:** a gap exists and the team can fix it.
    - **Blocked:** a gap needs someone outside the team. Name the person and
      what is needed.
 6. **Write the verdict** using Output. In a story file, keep one `## Triage`
@@ -100,7 +100,6 @@ These rules apply to every step below and override habit.
 ## Rules
 
 - Change nothing in the story except its Triage section.
-- Ready with a non-empty gap list is a contradiction. Recheck.
 - Every gap has a fix that names who does what.
 - "The developer will figure it out" is never a reason for a pass.
 - Do not soften Blocked to Not ready. The named outside dependency is the
@@ -146,5 +145,5 @@ title and intent: yes | no, how.>
 - [ ] All ten checks have a result and a reason.
 - [ ] Every gap has a rank, what it blocks, and a fix with an owner.
 - [ ] A Blocked verdict names the outside person and the need.
-- [ ] A Ready verdict has no failed check.
+- [ ] A Ready verdict has an empty gap list.
 - [ ] Only the Triage section changed.

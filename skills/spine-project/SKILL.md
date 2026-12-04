@@ -7,9 +7,8 @@ description: Writes or audits a project's documentation set (README and docs/) f
 
 ## Overview
 
-Document what the project **is** from what the repository **does**. Every
-printed command was executed. Every fact cites a file or is labelled an
-assumption. This skill writes documentation and never changes code.
+Document what the project is from what the repository does. **Every
+command the docs print was run, and its result recorded.**
 
 ## When to Use
 
@@ -78,8 +77,9 @@ These rules apply to every step below and override habit.
 
 ### Mode: init
 
-1. **Agree the docs home.** Default `docs/` plus root `README.md`. If docs
-   already live elsewhere, use that place. Never create a second tree.
+1. **Agree the docs home and the file list.** Default `docs/` plus root
+   `README.md`. If docs already live elsewhere, use that place. Never create
+   a second tree. List each file you will create or refresh and get a yes.
 2. **Read the cheap, load-bearing files:** manifest, lockfile, build, test,
    and lint config, CI workflow, entry points, layout, environment samples,
    container and infrastructure files. Record exact versions and commands

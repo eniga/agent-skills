@@ -65,12 +65,12 @@ These rules apply to every step below and override habit.
 
 ## Process
 
-1. **Set the frame.** Name the exact change. Read its description, the
-   linked requirements, the repository rules, and any earlier review of it.
+1. **Set the frame.** Name the exact change. Read the linked requirements,
+   the repository rules, and any earlier review of it. Its description waits
+   for step 4.
 2. **Get a fresh reader.** If this session wrote or discussed the code and
    can start a subagent, run steps 3 to 9 in one. Give it these
-   instructions, the change, the requirements, the test evidence, any
-   earlier review, and `CONSTRAINTS.md`. Never give it the conversation.
+   instructions and every input above. Never give it the conversation.
    Retry once if it fails; then review yourself and record the fresh review
    as not run. A same-session review is weaker and the report says so: base
    every Blocker on a command you run or a line you reread now.
@@ -121,10 +121,8 @@ These rules apply to every step below and override habit.
   result", or a rule, confirmed by rereading the lines. No case, no finding.
 - Do not inflate nits to Blockers or soften Blockers to notes.
 - "The tests pass" is not the proof check. Check what they assert.
-- Suggest the fix; do not apply it. A review that edits is not independent.
-- Findings on new code, or code it breaks; a finding without a location is
-  a note. Suggest a simpler shape; do not demand a rewrite for taste.
-- A settled finding stays settled. A fixed one is checked again.
+- A finding without a location is a note. Suggest a simpler shape; do not
+  demand a rewrite for taste.
 
 ## Output
 

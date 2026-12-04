@@ -9,8 +9,7 @@ description: Breaks a ready story into pointed vertical tasks and drafts propose
 
 Size a ready story. Produce a **spec sketch** (draft `R-<n>` requirements,
 rough interfaces, risks) and a **task breakdown** (`T-<n>` with points).
-**Every point has a reason, and every task is a vertical slice.** This skill
-does not write the spec, plan the build, or implement.
+**Every point has a reason, and every task is a vertical slice.**
 
 ## When to Use
 
@@ -158,5 +157,6 @@ head start for the spec, not a spec.
 - [ ] Every task maps to an `AC-<n>` or `R-<n>` and names its dependencies.
 - [ ] Every task has points and a one-line rationale. No unsplit 8.
 - [ ] Tasks are vertical and ordered by dependency.
-- [ ] The total was checked against capacity.
+- [ ] The total was checked against capacity, or the report says capacity
+      was not given.
 - [ ] No spec, plan, or code was produced.

@@ -9,7 +9,7 @@ description: Proves a change works and reports every test criterion as pass, fai
 
 Produce evidence that the change works. **Focused tests first, then the full
 suite. Every criterion ends as pass, fail, or unverified, with a command and
-its output.** This skill reports; it does not fix.
+its output.**
 
 ## When to Use
 
@@ -93,7 +93,6 @@ These rules apply to every step below and override habit.
 - Never edit an earlier run's results. A new run is a new record.
 - A skipped suite or gate is recorded with its reason.
 - A small diff gets the same full suite.
-- Never paste secrets or personal data into the report. Redact them.
 
 ## Output
 
