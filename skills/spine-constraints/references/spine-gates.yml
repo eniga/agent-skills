@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 jobs:
-  # Every behavior-changing commit cites SL-<n>, R-<n>, or D-<n>.
+  # Every behavior-changing commit cites SL-<n>, R-<n>, AD-<n>, or D-<n>.
   commit-ids:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

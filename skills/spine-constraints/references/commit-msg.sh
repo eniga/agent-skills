@@ -2,7 +2,9 @@
 # Spine commit-message gate.
 #
 # A commit that changes behavior must cite what it delivers: a slice (SL-<n>),
-# a requirement (R-<n>), or a defect (D-<n>).
+# a requirement (R-<n>), a design decision (AD-<n>), or a defect (D-<n>).
+# AD-<n> alone is for repositories that keep decision records but no specs;
+# where specs exist, cite the SL-<n> or R-<n> the decision serves as well.
 #
 #   feat(payment-retries): retry on provider timeout (SL-2, R-4)
 #
@@ -18,7 +20,7 @@
 set -eu
 
 EXEMPT_TYPES='docs|chore|ci|build|style|test'
-ID='(SL|R|D)-[0-9]+'
+ID='(SL|R|AD|D)-[0-9]+'
 
 # Succeeds when the message (stdin) is exempt or cites an ID.
 message_ok() {
@@ -35,7 +37,7 @@ message_ok() {
 
 explain() {
   cat >&2 <<EOF
-  A commit that changes behavior must cite SL-<n>, R-<n>, or D-<n>, for example:
+  A commit that changes behavior must cite SL-<n>, R-<n>, AD-<n>, or D-<n>, for example:
     feat(<slug>): <what now works> (SL-2, R-4)
   Exempt types: docs, chore, ci, build, style, test.
 EOF

@@ -73,7 +73,8 @@ These rules apply to every step below and override habit.
    `CONSTRAINTS.md`. Confirm the requirements are agreed; where an approved
    `AM-*` changes an `R-*` or `TC-*`, build its After text. When resuming,
    find the last `SL-<n>` in `git log` and start at the next one.
-2. **Answer review findings,** if any, before editing. Give each one answer:
+2. **Answer review findings,** if any, before editing. Give each one answer
+   using the table in `references/output-templates.md`:
    - **Fix:** the finding is right. The fix is a slice, tested first like
      any other, and its commit names the finding.
    - **Contest:** the finding is wrong, and you cite a `file:line`, test, or
@@ -120,7 +121,8 @@ These rules apply to every step below and override habit.
    Remove debug output. Confirm no secret, credential, or personal data is
    in the code or the tests.
 9. **Commit the slice alone.** When a plan file is kept, append the slice
-   record first so it ships in the same commit.
+   record from `references/output-templates.md` first so it ships in the same
+   commit.
 10. **Repeat** from step 3 until every slice is done, then report. A green
    checkpoint proves a slice. Full verification is separate work.
 
@@ -156,27 +158,8 @@ Checkpoint: <command> -> <result>
 Review: <finding #s this fixes>   (only when fixing review findings)
 ```
 
-Answers to review findings, in the conversation or the PR, before any fix:
-
-```markdown
-| # | Severity | Finding | Answer | Evidence or fix |
-|---|---|---|---|---|
-| 1 | Blocker | <as reported> | Fix | SL-<n> |
-| 2 | Major | <as reported> | Contest | `<file:line>`: <why the finding is wrong> |
-```
-
-Slice record, appended to `.specs/<slug>/plan.md` when a plan file is kept.
-Otherwise the commit message is the record.
-
-```markdown
-- [x] **SL-<n>: <slice name>**
-      Requirements: R-<n>
-      Tests written from: TC-U1, TC-I2
-      Files changed: <paths> (planned: <paths>)
-      Checkpoint: `<command>` -> <result>
-      Deviations: none | <amendment, approved by <name>>
-      Follow-ups (out of scope): none | <what, where>
-```
+The answers-to-findings table (step 2) and the slice record (step 9) are in
+`references/output-templates.md`.
 
 ## Verification
 
