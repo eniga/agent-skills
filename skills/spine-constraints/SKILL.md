@@ -102,7 +102,7 @@ These rules apply to every step below and override habit.
    approval, install from this skill's `references/`:
    - `references/commit-msg.sh` as `.githooks/commit-msg` (then
      `git config core.hooksPath .githooks`): behavior-changing commits must
-     cite `SL-<n>`, `R-<n>`, or `D-<n>`.
+     cite `SL-<n>`, `R-<n>`, `AD-<n>`, or `D-<n>`.
    - `references/spine-gates.yml` as `.github/workflows/spine-gates.yml`:
      the same commit check, a secret scan, and a dependency audit, on every
      PR.
@@ -140,7 +140,7 @@ These rules apply to every step below and override habit.
 | C-3 | No secrets committed | zero findings | `<command>` | pre-commit, CI | block | <one line> |
 | C-4 | Dependency audit | no high or critical | `<command>` | CI | block | <one line> |
 | C-5 | Code scanning | no high severity | `<command>` | CI | block | <one line> |
-| C-6 | Commits cite `SL-`, `R-`, or `D-` IDs | every behavior change | `sh .githooks/commit-msg --range <base>..HEAD` | commit-msg, CI | block | <one line> |
+| C-6 | Commits cite `SL-`, `R-`, `AD-`, or `D-` IDs | every behavior change | `sh .githooks/commit-msg --range <base>..HEAD` | commit-msg, CI | block | <one line> |
 
 ## Not adopted
 <!-- A check with no tool or no threshold is not a rule and gets no C-<n>. -->

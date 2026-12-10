@@ -42,6 +42,7 @@ const hook = (message) =>
 const passes = [
   "feat(payment-retries): retry on timeout (SL-2, R-4)",
   "fix: handle duplicate lines\n\nFixes D-7.",
+  "feat(auth): gate by role (AD-2)",
   "refactor(cart): flatten totals\n\nNo behavior change. R-3",
   "docs: explain the retry policy",
   "chore(deps): bump lockfile",
@@ -58,7 +59,7 @@ const fails = [
   "fix typo in handler",
   "update stuff",
   "feat: merge PR-12 changes", // PR-12 is not R-12
-  "feat: follows ADR-3", // ADR-3 is not R-3
+  "feat: follows ADR-3", // ADR-3 is not AD-3 or R-3
   "feat: retry\n# cites R-1 only in a comment",
 ];
 

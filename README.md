@@ -201,7 +201,7 @@ therefore also shipped as checks, inside `spine-constraints`:
 
 | Rule | Enforced by |
 |---|---|
-| Behavior-changing commits cite `SL-<n>`, `R-<n>`, or `D-<n>` | `commit-msg` hook, and the same script in CI |
+| Behavior-changing commits cite `SL-<n>`, `R-<n>`, `AD-<n>`, or `D-<n>` | `commit-msg` hook, and the same script in CI |
 | No secret in the tree or the history | gitleaks job |
 | No known-vulnerable dependency | osv-scanner job |
 
