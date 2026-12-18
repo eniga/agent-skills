@@ -61,7 +61,9 @@ These rules apply to every step below and override habit.
    `Status: Approved` with an approver, or when the user confirmed a restated
    list.
 9. **Finish by reporting.** Show the result, evidence, open items, and
-   follow-ups, then stop. Do not start the next stage.
+   follow-ups, then stop. Do not start the next stage, unless the skill is
+   explicitly a whole workflow the user asked for in one run; then finish
+   the stages it names, stopping at every human gate.
 
 ## Process
 
@@ -126,6 +128,11 @@ These rules apply to every step below and override habit.
 
 ## Output
 
+Return the review in the conversation, or save to
+`.specs/<slug>/evidence/review-<YYYY-MM-DD>.md` when the project keeps spec
+files (contract rule 8). Use the Code review report section of
+`references/report-templates.md`.
+
 | Severity | Meaning | Blocks merge |
 |---|---|---|
 | Blocker | Would ship a defect: wrong behavior, security hole, data loss, broken contract, missing required proof. | Yes |
@@ -136,51 +143,6 @@ These rules apply to every step below and override habit.
 **Approve:** no Blockers, no open Majors. **Approve with notes:** no
 Blockers; each Major accepted with a recorded reason or scheduled.
 **Request changes:** any Blocker, or a Major not accepted.
-
-```markdown
-# Review: <change>
-
-> **Date:** <YYYY-MM-DD>
-> **Change:** <branch / PR / range> at `<head sha>`
-> **Requirements:** <spec path | agreed in conversation | stated intent only>
-> **Reviewer:** fresh context | same session as the author (fresh review: not run, <reason>)
-> **Round:** 1 | <n>, after <earlier review>
-> **Load assumed:** <load>, from `<path>` | assumed
-
-## Verdict
-**Approve | Approve with notes | Request changes**
-<One or two sentences: what the change delivers and its state.>
-
-## What the diff does
-<Two sentences, from the code. Matches the stated intent: yes | no, how.>
-
-## Earlier findings
-| # | Was | Now | Evidence |
-|---|---|---|---|
-| <n> | <severity: finding> | fixed | still open | settled | reopened | churn | `<file:line>` or reason |
-
-## Findings
-| # | Severity | ID | Location | Finding | Evidence | Suggested fix | If skipped |
-|---|---|---|---|---|---|---|---|
-| 1 | Blocker | R-4 | `<file:line>` | <what is wrong> | <input → wrong result / rule> | <smallest fix> | <what users or operators see> |
-| 2 | Major | NG-2 | `<file:line>` | <builds a non-goal> | <reference> | <remove / defer> | <cost of keeping it> |
-
-## Unnecessary change
-- `<file:line>`: <hunk that serves no requirement, or duplicates `<path>`> or "none"
-
-## Proof
-- Changed behavior and failure paths tested: <yes / no, detail>
-- Assertions weakened or skipped: <none / detail>
-- Evidence covers latest commit: <yes / no>
-- Still Fail or Unverified: <TC-* list, or "none">
-
-## Constraints
-| ID | Rule | Met? |
-|---|---|---|
-
-## Notes
-<Nits and context for whoever merges.>
-```
 
 ## Verification
 

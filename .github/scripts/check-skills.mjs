@@ -1,5 +1,6 @@
 // Validates every skills/<name>/SKILL.md against docs/skill-anatomy.md.
-// `--fix` restamps each skill's Operating contract from docs/operating-contract.md.
+// `--fix` restamps each skill's Operating contract from docs/operating-contract.md
+// and each shipped references/report-templates.md from docs/report-templates.md.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -20,12 +21,17 @@ const MAX_DESCRIPTION = 1024;
 const MAX_LINES = 200;
 const CONTRACT_HEADING = "## Operating contract";
 const CONTRACT_PATH = join("docs", "operating-contract.md");
+const REPORT_TEMPLATES_PATH = join("docs", "report-templates.md");
+const SPINE_NAME_PATTERN = "(?<![\\w-])spine-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\w-])";
 
 const fix = process.argv.includes("--fix");
-// The contract is written once and stamped into every skill, because a
-// per-skill install copies only that skill's directory.
+// The contract and report templates are written once and stamped into each
+// skill, because a per-skill install copies only that skill's directory.
 const contract = existsSync(CONTRACT_PATH)
   ? readFileSync(CONTRACT_PATH, "utf8").trim()
+  : null;
+const reportTemplates = existsSync(REPORT_TEMPLATES_PATH)
+  ? readFileSync(REPORT_TEMPLATES_PATH, "utf8").trim()
   : null;
 
 const errors = [];
@@ -71,17 +77,6 @@ for (const dir of dirs) {
   else if (!/\bUse when\b/.test(description))
     fail("description states no `Use when` trigger");
 
-  // Self-containment: a skill must never name another skill. Each one is
-  // installable on its own, and the CLI does not resolve dependencies, so a
-  // reference to a skill the user did not install points at nothing.
-  // Bare names count too, so "run spine-build next" fails like `spine-build`.
-  for (const other of dirs) {
-    if (other === dir) continue;
-    if (new RegExp(`(?<![\\w-])${other}(?![\\w-])`).test(text)) {
-      fail(`references another skill (\`${other}\`) — skills must be self-contained`);
-    }
-  }
-
   // Every references/ file the skill names exists, and every file shipped in
   // references/ is named, so a rename cannot silently break a step.
   const refDir = join("skills", dir, "references");
@@ -89,6 +84,53 @@ for (const dir of dirs) {
   const shipped = existsSync(refDir) ? readdirSync(refDir) : [];
   for (const file of named) if (!shipped.includes(file)) fail(`names references/${file}, which does not exist`);
   for (const file of shipped) if (!named.has(file)) fail(`ships references/${file} but never names it`);
+
+  // Report templates are canonical in docs/report-templates.md and stamped
+  // into the skills that ship references/report-templates.md.
+  const reportRef = join(refDir, "report-templates.md");
+  if (reportTemplates !== null && existsSync(reportRef)) {
+    const current = readFileSync(reportRef, "utf8");
+    if (current.trim() !== reportTemplates) {
+      if (fix) writeFileSync(reportRef, `${reportTemplates}\n`);
+      else errors.push(`${reportRef}: differs from ${REPORT_TEMPLATES_PATH} — run with --fix`);
+    }
+  }
+
+  // Self-containment: a skill must never name another skill. Each one is
+  // installable on its own, and the CLI does not resolve dependencies, so a
+  // reference to a skill the user did not install points at nothing. Scan
+  // references too, because the agent loads them. Bare names count, and an
+  // unknown spine-* name fails even when no directory currently matches it.
+  const ownRefStems = new Set(shipped.map((file) => file.split(".")[0]));
+  const scanText = (where, content) => {
+    for (const other of dirs) {
+      if (other === dir) continue;
+      if (new RegExp(`(?<![\\w-])${other}(?![\\w-])`).test(content)) {
+        errors.push(`${where}: references another skill (\`${other}\`) — skills must be self-contained`);
+      }
+    }
+    const allowed = new Set([dir, ...ownRefStems]);
+    const unknown = new Set();
+    for (const match of content.matchAll(new RegExp(SPINE_NAME_PATTERN, "g"))) {
+      const token = match[0];
+      if (allowed.has(token) || dirs.includes(token)) continue;
+      unknown.add(token);
+    }
+    for (const token of unknown) {
+      errors.push(`${where}: names unknown skill "${token}" — no skill directory with that name`);
+    }
+  };
+  scanText(path, text);
+  for (const file of shipped) {
+    const refPath = join(refDir, file);
+    let refText = "";
+    try {
+      refText = readFileSync(refPath, "utf8");
+    } catch {
+      continue;
+    }
+    scanText(refPath, refText);
+  }
 
   let lines = text.split("\n");
 
@@ -122,10 +164,22 @@ for (const dir of dirs) {
 
   if (lines.length > MAX_LINES) fail(`${lines.length} lines (max ${MAX_LINES})`);
 
-  const headings = new Set(starts.map((i) => lines[i].trim()));
-  for (const section of REQUIRED_SECTIONS) {
-    if (!headings.has(section)) fail(`missing section "${section}"`);
-  }
+  // Every section is required once, in the documented order.
+  const sectionIndexes = REQUIRED_SECTIONS.map((section) =>
+    starts.filter((i) => lines[i].trim() === section),
+  );
+  REQUIRED_SECTIONS.forEach((section, k) => {
+    const indexes = sectionIndexes[k];
+    if (indexes.length === 0) {
+      fail(`missing section "${section}"`);
+      return;
+    }
+    if (indexes.length > 1) fail(`duplicate section "${section}"`);
+    const prev = sectionIndexes[k - 1];
+    if (k > 0 && prev.length === 1 && indexes[0] < prev[0]) {
+      fail(`section "${section}" is out of order`);
+    }
+  });
 
   // Section budgets from docs/skill-anatomy.md. Fenced lines are template
   // content and are not counted.

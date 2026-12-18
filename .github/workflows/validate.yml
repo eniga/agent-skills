@@ -32,13 +32,25 @@ jobs:
       - name: Run checker tests
         run: node --test .github/scripts/*.test.mjs
 
+      # README counts, remove list, lifecycle coverage, and local links must
+      # still match the skill directories.
+      - name: Check docs
+        run: node .github/scripts/check-docs.mjs
+
+      # Install the pinned CLI from its lockfile; every tarball integrity hash
+      # is checked by npm ci before it can run.
+      - name: Install pinned skills CLI
+        run: >-
+          npm ci --prefix "$GITHUB_WORKSPACE/.github/install-check"
+          --ignore-scripts --no-audit --no-fund
+
       # The install path the README advertises must actually install every
       # skill. A skill with broken frontmatter silently disappears here.
       - name: Check every skill installs
         run: |
           mkdir -p /tmp/install-check
           cd /tmp/install-check
-          npx -y skills@1.8.1 add "$GITHUB_WORKSPACE" \
+          "$GITHUB_WORKSPACE/.github/install-check/node_modules/.bin/skills" add "$GITHUB_WORKSPACE" \
             --skill '*' --agent claude-code -y --copy --json > result.json
           node -e '
             const fs = require("fs");
@@ -60,7 +72,8 @@ jobs:
           '
 
   # The pack ships the gate it asks consumers to run, so it runs it too.
-  # There is no dependency job: this repository has no manifest or lockfile.
+  # The install-check lockfile pins only the CI skills CLI; the pack itself
+  # has no runtime dependencies.
   secrets:
     runs-on: ubuntu-latest
     steps:

@@ -65,7 +65,9 @@ These rules apply to every step below and override habit.
    `Status: Approved` with an approver, or when the user confirmed a restated
    list.
 9. **Finish by reporting.** Show the result, evidence, open items, and
-   follow-ups, then stop. Do not start the next stage.
+   follow-ups, then stop. Do not start the next stage, unless the skill is
+   explicitly a whole workflow the user asked for in one run; then finish
+   the stages it names, stopping at every human gate.
 
 ## Process
 

@@ -1,6 +1,6 @@
 # Spine: agent skills for the software lifecycle
 
-18 skills that take an AI coding agent from an unfamiliar repository and a
+19 skills that take an AI coding agent from an unfamiliar repository and a
 vague request to a tested, reviewed, traceable pull request and a release
 that can be undone. Each skill is a short workflow (200 lines at most) with
 inputs, numbered steps, hard rules, an output template, and exit checks.
@@ -31,7 +31,7 @@ Remove only this pack (add `-g` for a global install):
 npx skills remove spine-amend spine-build spine-conform spine-constraints \
   spine-context spine-design spine-diagnose spine-plan spine-pr spine-project \
   spine-refine spine-release spine-review spine-simplify spine-spec \
-  spine-story spine-test spine-triage -y
+  spine-story spine-test spine-triage spine-workflow -y
 ```
 
 Remove **every** installed skill, from every pack:
@@ -114,10 +114,13 @@ npx skills remove ai-code-review build code-simplify constraints context-prime \
 ## The lifecycle
 
 Run one skill at a time. Each one ends by showing its result and stops; you
-decide when to move on.
+decide when to move on. The exception is [`spine-workflow`](skills/spine-workflow),
+which runs intake review, implementation, tests, and read-only code review
+for one change in one request and delivers all three reports.
 
 | Stage | Skill | Give it | You get | Move on when |
 |---|---|---|---|---|
+| Whole run | [`spine-workflow`](skills/spine-workflow) | One change request, requirements, constraints | Test report, code review report, implementation report | Open blockers answered; merging stays yours |
 | Orient | [`spine-context`](skills/spine-context) | What you are about to do | A map of `CX-*` facts that cite files, with guesses labelled | Tests were run, every fact cites a file |
 | Orient | [`spine-project`](skills/spine-project) `init` / `list` / `summary` | The repository | `README.md` + `docs/` (`PD-1` … `PD-10`), a drift report, or a brief | A person accepted the set |
 | Orient | [`spine-constraints`](skills/spine-constraints) | Your lint, test, scan, and CI setup | `CONSTRAINTS.md`: `C-*` rules, commands, gates | A person approved it |
@@ -150,6 +153,7 @@ whether it is what was agreed. They answer different questions.
 
 | Change | Path |
 |---|---|
+| One request, end to end | `spine-workflow` (intake review → implement → test → code review → three reports) |
 | New feature | `spine-story` → `spine-triage` → (`spine-refine`, `spine-design`, `spine-spec`) → `spine-plan` → `spine-build` → `spine-test` → `spine-review` + `spine-conform` → `spine-pr` → `spine-release` |
 | Small feature, no spec files | `spine-story` → `spine-build` → `spine-test` → `spine-review` → `spine-pr` |
 | Bug fix | `spine-diagnose` → `spine-build` (the `D-*` is the slice) → `spine-test` → `spine-review` → `spine-pr` |
@@ -187,7 +191,8 @@ skill still installs on its own:
    pinned dependencies, flagged changes to auth, data, and CI/CD.
 7. **Ask, do not guess**: no self-approval, no unapproved destructive action.
 8. **Specs are optional.**
-9. **Finish by reporting**, then stop.
+9. **Finish by reporting**, then stop; a whole-workflow skill runs its named
+   stages in one request and stops at every human gate.
 
 Security is part of each stage, not a stage of its own: misuse cases in the
 story, a security section in the spec, scan gates in the constraints and
@@ -254,8 +259,9 @@ smaller model:
 - Keep slices small: one requirement per `SL-*`.
 - Run `spine-review` with a **different or stronger model** in a fresh
   session. The model that wrote the code is its weakest reviewer. When the
-  agent can start subagents, `spine-review`, `spine-conform`, and
-  `spine-triage` hand the reading to one that never saw the conversation.
+  agent can start subagents, `spine-review`, `spine-conform`, `spine-triage`,
+  `spine-spec`, and `spine-workflow` hand the reading to one that never saw
+  the conversation.
 - Keep the human gates. Approval, merge, and release are never the agent's
   call.
 
@@ -272,7 +278,8 @@ Claude Code, 2026-11-21, with the skills as they are in this repository.
 The cases for skills edited during the day were re-run after the edit.
 With the skills, each case ran twice. Without them, each ran once on
 2026-11-20, and the newest case twice on 2026-11-21 (routing cases do not
-apply).
+apply). These results predate `spine-workflow`; it is not covered by these
+numbers.
 
 | Model | Without the skills | With the skills |
 |---|---|---|
@@ -326,11 +333,12 @@ node run.mjs --agent claude --model <id> --baseline      # without
 ## Repository
 
 ```
-skills/                        the 18 skills, one directory each
+skills/                        the 19 skills, one directory each
 docs/operating-contract.md     the shared rules, stamped into every skill
+docs/report-templates.md       canonical report shapes, stamped into the skills that ship them
 docs/skill-anatomy.md          the SKILL.md format
 CONTRIBUTING.md                pack conventions and how to add a skill
-.github/                       CI: validator, hook tests, real install, secret scan
+.github/                       CI: checkers, tests, pinned install, secret scan
 ```
 
 To change or add a skill, see [CONTRIBUTING.md](CONTRIBUTING.md).

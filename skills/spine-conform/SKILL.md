@@ -1,6 +1,6 @@
 ---
 name: spine-conform
-description: Checks a diff against its agreed requirements and returns a conformance matrix and verdict. Use when a PR needs a spec-conformance check, or you need to know whether a diff builds exactly what was agreed.
+description: Checks a diff against its agreed requirements and returns a conformance matrix and verdict. Use when a PR needs a spec-conformance check, or you need to know whether a diff builds exactly what was agreed. Not for reviewing style, complexity, or general safety.
 ---
 
 # Spine Conform
@@ -60,7 +60,9 @@ These rules apply to every step below and override habit.
    `Status: Approved` with an approver, or when the user confirmed a restated
    list.
 9. **Finish by reporting.** Show the result, evidence, open items, and
-   follow-ups, then stop. Do not start the next stage.
+   follow-ups, then stop. Do not start the next stage, unless the skill is
+   explicitly a whole workflow the user asked for in one run; then finish
+   the stages it names, stopping at every human gate.
 
 ## Process
 
@@ -120,48 +122,10 @@ These rules apply to every step below and override habit.
 
 ## Output
 
-Return in the conversation, or save alongside the project's review records
-(contract rule 8).
-
-```markdown
-# Conformance: <PR>
-
-> **Date:** <YYYY-MM-DD>
-> **Diff:** <PR / branch> at `<head sha>`
-> **Measured against:** approved spec `<path>` | agreed in conversation <date> | <other>
-> **Scope:** <SL-* in this diff, or "all requirements">
-> **Reviewer:** fresh context | same session as the author (fresh pass: not run, <reason>)
-
-## Verdict
-**Conformant | Conformant with gaps | Non-conformant**
-<One or two sentences.>
-
-## Matrix
-| Req | State | Location | Notes |
-|---|---|---|---|
-| R-1 | Implemented | `<file:lines>` | <one line> |
-| R-2 | Partial | `<file:lines>` | <missing part> |
-| R-5 | Deferred | n/a | <planned in SL-n> |
-
-## Contracts
-- Interfaces: <match | mismatch detail>
-- Data: <match | mismatch detail>
-
-## Test criteria
-| TC | Matching test | Notes |
-|---|---|---|
-| TC-U1 | `<file:lines>` or missing | <one line> |
-
-## Unrequested behavior
-- `<file:lines>`: plumbing | unspecified: <detail>, or "none"
-
-## Comments
-| # | Maps to | Location | Comment | Conformance requires |
-|---|---|---|---|---|
-
-## Notes
-<Quality observations and extra-coverage tests.>
-```
+Save to `.specs/<slug>/evidence/conformance-<YYYY-MM-DD>.md` when the project
+keeps spec files, alongside the project's review records when it stores its
+own, or return it in the conversation (contract rule 8). Use the
+Conformance report section of `references/report-templates.md`.
 
 ## Verification
 

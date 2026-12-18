@@ -60,7 +60,9 @@ These rules apply to every step below and override habit.
    `Status: Approved` with an approver, or when the user confirmed a restated
    list.
 9. **Finish by reporting.** Show the result, evidence, open items, and
-   follow-ups, then stop. Do not start the next stage.
+   follow-ups, then stop. Do not start the next stage, unless the skill is
+   explicitly a whole workflow the user asked for in one run; then finish
+   the stages it names, stopping at every human gate.
 
 ## Process
 
@@ -97,43 +99,8 @@ These rules apply to every step below and override habit.
 ## Output
 
 Save to `.specs/<slug>/evidence/test-<YYYY-MM-DD>.md`, or return it in the
-conversation (contract rule 8).
-
-```markdown
-# Test report: <change>
-
-> **Date:** <YYYY-MM-DD>
-> **Change:** <branch / PR / range> at `<head sha>`
-> **Criteria from:** spec | agreed in conversation | derived from <source>
-
-## Summary
-- **Focused:** pass | fail: <n> tests, `<command>`
-- **Full suite:** pass | fail | not run (<reason>): <n> tests, `<command>`
-- **Gates:** <each gate: pass | fail | not run>
-- **Verdict:** Proven | Partially proven | Not proven
-
-## Failures and unverified
-| # | Criterion | Result | Evidence | What would close it |
-|---|---|---|---|---|
-| 1 | TC-I2 (R-4) | Fail | `<command>`: <failure detail> | <what is needed> |
-| 2 | TC-E1 (R-1) | Unverified | no automated test | <manual flow> |
-
-## Per-criterion results
-| Criterion | Result | Evidence |
-|---|---|---|
-| TC-U1 (R-1) | Pass | `<command>`: 12 passed |
-
-## Gates
-| Gate | Command | Result |
-|---|---|---|
-| C-3 secret scan | `<command>` | pass |
-
-## Regressions
-- <existing test now failing and the likely cause, "none", or "not run: stopped on a focused failure">
-
-## Notes
-<Flaky tests seen, suites skipped and why, environment.>
-```
+conversation (contract rule 8). Use the Test report section of
+`references/report-templates.md`.
 
 Verdict: **Proven** when every criterion passes and the full suite and
 blocking gates are green. **Partially proven** when nothing fails but
