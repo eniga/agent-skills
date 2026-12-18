@@ -1,0 +1,7 @@
+{
+  "name": "spine-install-check",
+  "private": true,
+  "dependencies": {
+    "skills": "1.8.1"
+  }
+}

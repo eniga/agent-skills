@@ -64,7 +64,9 @@ These rules apply to every step below and override habit.
    `Status: Approved` with an approver, or when the user confirmed a restated
    list.
 9. **Finish by reporting.** Show the result, evidence, open items, and
-   follow-ups, then stop. Do not start the next stage.
+   follow-ups, then stop. Do not start the next stage, unless the skill is
+   explicitly a whole workflow the user asked for in one run; then finish
+   the stages it names, stopping at every human gate.
 
 ## Process
 
@@ -88,6 +90,8 @@ These rules apply to every step below and override habit.
    - tests that assert the old expectation (they pass and are wrong);
    - test evidence gathered against the old criteria;
    - estimates `T-*` that are now wrong;
+   - design decisions `AD-*` whose criteria or consequences now hold
+     differently;
    - merged code implementing the old behavior, and whether it stays or is
      reverted.
 6. **Get re-approval.** Scope and contract changes need the approval the
@@ -149,6 +153,7 @@ header block below and keep every `>` line, including `Type:` and
 | `<path::test>` | asserts old R-4 | rewrite from TC-I2 |
 | <evidence file or run> | gathered on old criteria | re-verify |
 | T-6 | estimate too low by ~<n> points | re-point |
+| AD-<n> (`<path>`) | chose an option on a now-changed contract | supersede with a new AD |
 
 **Not checked:** <artifacts not inspected and why, or "none">
 ```
@@ -160,7 +165,7 @@ header block below and keep every `>` line, including `Type:` and
 - [ ] Every affected requirement is added, changed (before and after), or
       dropped with a reason. No ID was reused, renumbered, or deleted.
 - [ ] Every added or changed `R-*` had its `TC-*` revisited.
-- [ ] The invalidation table covers slices, tests, evidence, estimates, and
-      merged code, or says what was not checked.
+- [ ] The invalidation table covers slices, tests, evidence, estimates,
+      design decisions, and merged code, or says what was not checked.
 - [ ] Re-approval names a person other than the author, with a date.
 - [ ] The current requirements read as one coherent list.

@@ -14,7 +14,9 @@ This file holds only what is not written there.
 
 **Every skill is substitutable.** Each one has the same sections, declares
 its inputs with a fallback for each, writes only the output it names, and
-ends by reporting. Any skill must work when installed alone.
+ends by reporting. Any skill must work when installed alone. A
+whole-workflow skill may run the stages it names in one request and stops at
+every human gate; every other skill stops after its own stage.
 
 **Skills chain through artifacts, not through each other.** A skill reads
 what an earlier stage wrote (a file under `.specs/<slug>/`, or the
@@ -26,8 +28,9 @@ conversation) and never names the skill that wrote it.
 |---|---|
 | Lifecycle, ID legend, install commands | `README.md` |
 | Shared rules | `docs/operating-contract.md` (stamped into skills by `--fix`) |
+| Report templates | `docs/report-templates.md` (stamped into `references/report-templates.md` by `--fix`) |
 | File format | `docs/skill-anatomy.md` |
-| A skill's steps and template | that skill's `SKILL.md` |
+| A skill's steps and output path | that skill's `SKILL.md` |
 
 **IDs are addresses.** Reuse the shapes in the README's ID table. Never
 renumber or reuse an ID. A dropped item is marked `(dropped: reason)`. If a
@@ -43,7 +46,9 @@ one:
   .specs/context.md             repository map
   .specs/<slug>/
     story.md  sketch.md  tasks.md  design.md  spec.md  plan.md  pr.md
-    evidence/                   test-<date>.md, release-<date>.md
+    evidence/                   implementation-<date>.md, test-<date>.md,
+                                review-<date>.md, conformance-<date>.md,
+                                release-<date>.md
     defects/                    D-<n>.md
 ```
 
@@ -59,13 +64,17 @@ format and storage.
 3. Run the checks below.
 
 To change a shared rule, edit `docs/operating-contract.md` and run
-`node .github/scripts/check-skills.mjs --fix`.
+`node .github/scripts/check-skills.mjs --fix`. To change a report template,
+edit `docs/report-templates.md` and run the same command; it stamps every
+skill that ships `references/report-templates.md`.
 
 ## Adding a skill
 
 1. Create `skills/spine-<name>/SKILL.md` following the anatomy.
-2. Leave the body of `## Operating contract` empty and run the checker with
-   `--fix` to stamp it.
+2. Leave the body of `## Operating contract` empty. If the skill emits a
+   report covered by `docs/report-templates.md`, also ship
+   `references/report-templates.md` (an empty file is enough) and name it in
+   Output. Run the checker with `--fix` to stamp both.
 3. Add the skill to the lifecycle table, the remove command, and (if it
    creates one) the ID table in `README.md`.
 4. Run the checks below.
@@ -74,11 +83,13 @@ To change a shared rule, edit `docs/operating-contract.md` and run
 
 ```bash
 node .github/scripts/check-skills.mjs        # format, budget, contract, self-containment
-node --test .github/scripts/*.test.mjs       # the checker's own tests
+node .github/scripts/check-docs.mjs          # README counts/lists, lifecycle coverage, links
+node --test .github/scripts/*.test.mjs       # the checkers' own tests
 npx skills add . --list                      # names and descriptions read well
 ```
 
-CI runs the first two on every push and pull request, performs a real
-install that fails if any skill directory does not install, and scans the
-repository for secrets. The checker also rejects a skill whose name does not
-start with `spine-`.
+CI runs the first three on every push and pull request, performs a real
+install with the pinned CLI lockfile under `.github/install-check/` that
+fails if any skill directory does not install, and scans the repository for
+secrets. The skill checker also rejects a skill whose name does not start
+with `spine-`.

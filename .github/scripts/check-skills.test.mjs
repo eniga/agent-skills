@@ -74,24 +74,35 @@ function padTo(text, total) {
 
 // Build a temp repo with the given skills (name -> SKILL.md text; null =
 // directory without SKILL.md) and run the checker against it from there.
-// `contract` writes docs/operating-contract.md; `refs` maps a skill name to
-// the files in its references/; `args` are passed to the checker; `files`
-// returns each SKILL.md as it is after the run.
-async function runChecker(skills, { contract, refs = {}, args = [] } = {}) {
+// `contract` writes docs/operating-contract.md; `reportTemplates` writes
+// docs/report-templates.md; `refs` maps a skill name to filenames or filename
+// -> contents in its references/; `args` are passed to the checker; `files`
+// and `refFiles` return the files as they are after the run.
+async function runChecker(
+  skills,
+  { contract, reportTemplates, refs = {}, args = [] } = {},
+) {
   const root = await mkdtemp(join(tmpdir(), "check-skills-"));
   try {
     for (const [name, text] of Object.entries(skills)) {
       const dir = join(root, "skills", name);
       await mkdir(dir, { recursive: true });
       if (text !== null) await writeFile(join(dir, "SKILL.md"), text);
-      for (const file of refs[name] ?? []) {
+      const files = refs[name] ?? [];
+      const entries = Array.isArray(files) ? files.map((file) => [file, "x"]) : Object.entries(files);
+      for (const [file, content] of entries) {
         await mkdir(join(dir, "references"), { recursive: true });
-        await writeFile(join(dir, "references", file), "x");
+        await writeFile(join(dir, "references", file), content);
       }
     }
+    if (contract !== undefined || reportTemplates !== undefined) {
+      await mkdir(join(root, "docs"), { recursive: true });
+    }
     if (contract !== undefined) {
-      await mkdir(join(root, "docs"));
       await writeFile(join(root, "docs", "operating-contract.md"), contract);
+    }
+    if (reportTemplates !== undefined) {
+      await writeFile(join(root, "docs", "report-templates.md"), reportTemplates);
     }
     let result;
     try {
@@ -104,7 +115,15 @@ async function runChecker(skills, { contract, refs = {}, args = [] } = {}) {
     for (const [name, text] of Object.entries(skills)) {
       if (text !== null) files[name] = await readFile(join(root, "skills", name, "SKILL.md"), "utf8");
     }
-    return { ...result, files };
+    const refFiles = {};
+    for (const [name, list] of Object.entries(refs)) {
+      const entries = Array.isArray(list) ? list.map((file) => [file, "x"]) : Object.entries(list);
+      refFiles[name] = {};
+      for (const [file] of entries) {
+        refFiles[name][file] = await readFile(join(root, "skills", name, "references", file), "utf8");
+      }
+    }
+    return { ...result, files, refFiles };
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -217,12 +236,15 @@ test("an unbackticked mention of a sibling skill fails", async () => {
   assert.match(stderr, /references another skill \(`spine-tool`\)/);
 });
 
-test("a longer name that contains a sibling's name passes", async () => {
-  const { status } = await runChecker({
+test("a longer spine-* name fails as unknown, not as the sibling", async () => {
+  const { status, stderr } = await runChecker({
     "spine-alpha": validSkill("spine-alpha").replace("Body.", "See spine-tool-kit and spine-tools."),
     "spine-tool": validSkill("spine-tool"),
   });
-  assert.equal(status, 0);
+  assert.equal(status, 1);
+  assert.match(stderr, /names unknown skill "spine-tool-kit"/);
+  assert.match(stderr, /names unknown skill "spine-tools"/);
+  assert.doesNotMatch(stderr, /references another skill/);
 });
 
 test("a named references file that does not exist fails", async () => {
@@ -367,4 +389,69 @@ test("a name without the pack prefix fails", async () => {
   const { status, stderr } = await runChecker({ foo: validSkill("foo") });
   assert.equal(status, 1);
   assert.match(stderr, /name "foo" does not start with "spine-"/);
+});
+
+test("sections out of order fail", async () => {
+  const overview = "## Overview\n\nBody.\n**It never does two.**\n";
+  const when = "## When to Use\n\nWhen.\n";
+  const { status, stderr } = await runChecker({
+    "spine-foo": validSkill("spine-foo").replace(`${overview}\n${when}`, `${when}\n${overview}`),
+  });
+  assert.equal(status, 1);
+  assert.match(stderr, /is out of order/);
+});
+
+test("duplicate required headings fail", async () => {
+  const { status, stderr } = await runChecker({
+    "spine-foo": validSkill("spine-foo").replace("## Rules\n", "## Rules\n\n## Rules\n"),
+  });
+  assert.equal(status, 1);
+  assert.match(stderr, /duplicate section "## Rules"/);
+});
+
+test("a cross-skill reference inside references/ fails", async () => {
+  const { status, stderr } = await runChecker(
+    {
+      "spine-alpha": validSkill("spine-alpha").replace("Body.", "Load `references/guide.md`."),
+      "spine-tool": validSkill("spine-tool"),
+    },
+    { refs: { "spine-alpha": { "guide.md": "Run spine-tool first.\n" } } },
+  );
+  assert.equal(status, 1);
+  assert.match(stderr, /references\/guide\.md: references another skill \(`spine-tool`\)/);
+});
+
+test("an unknown spine-* name inside references/ fails", async () => {
+  const { status, stderr } = await runChecker(
+    { "spine-alpha": validSkill("spine-alpha").replace("Body.", "Load `references/guide.md`.") },
+    { refs: { "spine-alpha": { "guide.md": "Run spine-missing first.\n" } } },
+  );
+  assert.equal(status, 1);
+  assert.match(stderr, /references\/guide\.md: names unknown skill "spine-missing"/);
+});
+
+test("a report template that drifted fails", async () => {
+  const { status, stderr } = await runChecker(
+    {
+      "spine-foo": validSkill("spine-foo").replace("Body.", "Load `references/report-templates.md`."),
+    },
+    { reportTemplates: "# Canonical\n", refs: { "spine-foo": ["report-templates.md"] } },
+  );
+  assert.equal(status, 1);
+  assert.match(stderr, /references\/report-templates\.md: differs from docs\/report-templates\.md/);
+});
+
+test("--fix restamps a drifted report template and nothing else", async () => {
+  const skill = validSkill("spine-foo").replace("Body.", "Load `references/report-templates.md`.");
+  const { status, files, refFiles } = await runChecker(
+    { "spine-foo": skill },
+    {
+      reportTemplates: "# Canonical\n",
+      refs: { "spine-foo": ["report-templates.md"] },
+      args: ["--fix"],
+    },
+  );
+  assert.equal(status, 0);
+  assert.equal(files["spine-foo"], skill);
+  assert.equal(refFiles["spine-foo"]["report-templates.md"], "# Canonical\n");
 });

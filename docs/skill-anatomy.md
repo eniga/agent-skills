@@ -52,17 +52,22 @@ may have as few as one step.
 | `## Operating contract` | The shared rules. Never edited by hand (see below). | fixed |
 | `## Process` | Numbered steps. Each step is one action the agent can do and check. | 4 to 12 steps |
 | `## Rules` | Hard rules as short bullets: what never happens, and the common excuse each one closes. | 3 to 8 bullets |
-| `## Output` | Where the result goes, then the exact template in a code fence. | as needed |
+| `## Output` | Where the result goes, then the exact template in a code fence, or the `references/` file section that holds it. | as needed |
 | `## Verification` | Exit checklist. Each box is checkable from evidence. | 4 to 10 boxes |
 
 `SKILL.md` is 200 lines at most **(CI)**. Move a template longer than about
 80 lines into `references/` and load it only at the step that needs it.
 Name every such file with its path, `references/<file>`: each named file
-must exist, and each shipped file must be named **(CI)**.
+must exist, and each shipped file must be named **(CI)**. Report shapes
+covered by `docs/report-templates.md` share one canonical file: edit only
+that file and run `--fix` to stamp each shipped
+`references/report-templates.md` **(CI)**.
 
 Every skill honours the same contract so any one can be used alone or in
 place of a missing neighbour: it declares its inputs and what to do without
-them, it changes only what its output names, and it ends by reporting.
+them, it changes only what its output names, and it ends by reporting. A
+whole-workflow skill may complete the stages it names in one run; every
+other skill stops after its own stage.
 
 ## The Operating contract
 
@@ -97,9 +102,11 @@ skill's own sections; add only what is specific to that skill.
 
 ## No cross-skill references
 
-A skill never names another skill, with or without backticks **(CI)**.
-The CLI resolves no dependencies, so a reference to a skill that was not
-installed points at nothing. Refer to the artifact or the activity and let
+A skill never names another skill, with or without backticks **(CI)**; this
+is checked in `SKILL.md` and its `references/` files. Unknown `spine-*`
+names fail too, because no installed skill owns them. The CLI resolves no
+dependencies, so a reference to a skill that was not installed points at
+nothing. Refer to the artifact or the activity and let
 `## Inputs` handle absence:
 
 ```markdown

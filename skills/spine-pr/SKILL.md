@@ -61,7 +61,9 @@ These rules apply to every step below and override habit.
    `Status: Approved` with an approver, or when the user confirmed a restated
    list.
 9. **Finish by reporting.** Show the result, evidence, open items, and
-   follow-ups, then stop. Do not start the next stage.
+   follow-ups, then stop. Do not start the next stage, unless the skill is
+   explicitly a whole workflow the user asked for in one run; then finish
+   the stages it names, stopping at every human gate.
 
 ## Process
 
@@ -160,4 +162,5 @@ secrets, data, dependencies, CI/CD".>
 - [ ] No secret, debug output, or unrelated file is in the diff, or the
       PR was not published and each finding heads the description.
 - [ ] Review status, risk, rollback, and open items are filled in.
-- [ ] The PR body was updated. The PR was not merged.
+- [ ] The PR description was written and published, or publishing stopped
+      with each finding heading the description. The PR was not merged.

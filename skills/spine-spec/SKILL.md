@@ -29,6 +29,7 @@ that keeps no specs when nobody asked for one.
 |---|---|---|
 | Outcome with `AC-*` and `NG-*` | story file, ticket, conversation | Restate what exists as `AC-*` and `NG-*`, marked context-sourced. Stop only if no outcome is stated anywhere. |
 | Sketch and tasks | `.specs/<slug>/sketch.md`, `tasks.md` | Proceed. They are a head start only. |
+| Accepted design decisions `AD-*` | `.specs/<slug>/design.md`, `docs/decisions/`, conversation | Proceed. Treat open decisions as open questions; stop if an accepted `AD-*` contradicts the story. |
 | Quality bar `C-*` | `CONSTRAINTS.md` | Proceed. Use the repository's existing test and lint setup and say so. |
 | Existing contracts | code, API schemas, migrations | Proceed. Every contract you did not verify is an open question with an owner. |
 | Human approver | a person | Stop before marking Approved. |
@@ -65,12 +66,15 @@ These rules apply to every step below and override habit.
    `Status: Approved` with an approver, or when the user confirmed a restated
    list.
 9. **Finish by reporting.** Show the result, evidence, open items, and
-   follow-ups, then stop. Do not start the next stage.
+   follow-ups, then stop. Do not start the next stage, unless the skill is
+   explicitly a whole workflow the user asked for in one run; then finish
+   the stages it names, stopping at every human gate.
 
 ## Process
 
-1. **Read** the story, the sketch, `CONSTRAINTS.md`, and the code the change
-   touches. Read the existing contracts in full: callers depend on them.
+1. **Read** the story, the sketch, accepted `AD-*` decisions,
+   `CONSTRAINTS.md`, and the code the change touches. Read the existing
+   contracts in full: callers depend on them.
 2. **List your assumptions** (platform, auth model, data store, scale,
    compatibility) and ask the user to correct them.
 3. **Write the spec** on the template in Output, `Status: Draft`. Number each
@@ -186,6 +190,8 @@ migration up and down, data classification.>
 - [ ] Every `AC-*` is served by an `R-*`; every `R-*` has a `TC-*`; every
       `TC-*` cites its `R-*`.
 - [ ] Contracts show concrete shapes, and breaking changes list consumers.
+- [ ] Accepted `AD-*` decisions are honoured, or conflicts are listed as open
+      questions.
 - [ ] Each interface covers the six bad paths in step 5.
 - [ ] Security names trust boundaries, access, data, and abuse cases.
 - [ ] Observability and rollback are specific.
