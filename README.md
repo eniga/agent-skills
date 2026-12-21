@@ -1,6 +1,6 @@
 # Spine: agent skills for the software lifecycle
 
-19 skills that take an AI coding agent from an unfamiliar repository and a
+20 skills that take an AI coding agent from an unfamiliar repository and a
 vague request to a tested, reviewed, traceable pull request and a release
 that can be undone. Each skill is a short workflow (200 lines at most) with
 inputs, numbered steps, hard rules, an output template, and exit checks.
@@ -28,7 +28,7 @@ npx skills update                                     # update installed skills
 Remove only this pack (add `-g` for a global install):
 
 ```bash
-npx skills remove spine-amend spine-build spine-conform spine-constraints \
+npx skills remove spine-add-tests spine-amend spine-build spine-conform spine-constraints \
   spine-context spine-design spine-diagnose spine-plan spine-pr spine-project \
   spine-refine spine-release spine-review spine-simplify spine-spec \
   spine-story spine-test spine-triage spine-workflow -y
@@ -130,6 +130,7 @@ for one change in one request and delivers all three reports.
 | Define | [`spine-design`](skills/spine-design) *(if the approach is open)* | The problem and its constraints | A decision record `AD-*`: options, criteria, trade-offs | Someone other than the author accepted it |
 | Define | [`spine-spec`](skills/spine-spec) *(if you keep specs)* | Story, sketch, design | `spec.md`: contracts, `R-*`, security, `TC-*`, rollback | **A person approved it** |
 | Build | [`spine-plan`](skills/spine-plan) *(if multi-slice)* | Agreed requirements | `SL-*` slices, each with files, checkpoint, rollback position | Every slice delivers a requirement |
+| Build | [`spine-add-tests`](skills/spine-add-tests) | Requested behaviors and target code | Tests at the appropriate level using the existing setup | Focused tests and relevant regressions have recorded results |
 | Build | [`spine-build`](skills/spine-build) | Plan and requirements | One commit per slice, tests written first, smallest diff | Checkpoints and the full suite are green |
 | Prove | [`spine-test`](skills/spine-test) | The branch | Every `TC-*` as pass / fail / unverified, with command output | The verdict is Proven, or gaps are accepted |
 | Prove | [`spine-review`](skills/spine-review) | The branch or PR | Findings by severity and a verdict | No open Blockers. Runs in a fresh subagent when the agent can start one |
@@ -156,6 +157,7 @@ whether it is what was agreed. They answer different questions.
 | One request, end to end | `spine-workflow` (intake review → implement → test → code review → three reports) |
 | New feature | `spine-story` → `spine-triage` → (`spine-refine`, `spine-design`, `spine-spec`) → `spine-plan` → `spine-build` → `spine-test` → `spine-review` + `spine-conform` → `spine-pr` → `spine-release` |
 | Small feature, no spec files | `spine-story` → `spine-build` → `spine-test` → `spine-review` → `spine-pr` |
+| Add or expand tests | `spine-add-tests` → `spine-test` → `spine-review` |
 | Bug fix | `spine-diagnose` → `spine-build` (the `D-*` is the slice) → `spine-test` → `spine-review` → `spine-pr` |
 | Requirement change mid-build | `spine-amend` → rebuild what it names → `spine-test` |
 | Cleanup | `spine-simplify` → `spine-test` → `spine-review` |
@@ -278,8 +280,8 @@ Claude Code, 2026-11-21, with the skills as they are in this repository.
 The cases for skills edited during the day were re-run after the edit.
 With the skills, each case ran twice. Without them, each ran once on
 2026-11-20, and the newest case twice on 2026-11-21 (routing cases do not
-apply). These results predate `spine-workflow`; it is not covered by these
-numbers.
+apply). These results predate `spine-workflow` and `spine-add-tests`; they
+are not covered by these numbers.
 
 | Model | Without the skills | With the skills |
 |---|---|---|
@@ -333,7 +335,7 @@ node run.mjs --agent claude --model <id> --baseline      # without
 ## Repository
 
 ```
-skills/                        the 19 skills, one directory each
+skills/                        the 20 skills, one directory each
 docs/operating-contract.md     the shared rules, stamped into every skill
 docs/report-templates.md       canonical report shapes, stamped into the skills that ship them
 docs/skill-anatomy.md          the SKILL.md format

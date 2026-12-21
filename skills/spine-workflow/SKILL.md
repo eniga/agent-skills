@@ -89,8 +89,9 @@ These rules apply to every step below and override habit.
    and green.
 4. **Write tests first.** Translate each in-scope `TC-*` into setup, action,
    and expected result, plus boundary rejection tests for untrusted input.
-   Run them and watch them fail for the right reason. A test that passes
-   before code exists proves nothing; repair it.
+   For new behavior, run the tests and watch them fail for the right reason;
+   for existing behavior, add passing characterization tests before a
+   behavior-preserving change.
 5. **Implement minimally.** Change only the files needed for the current
    slice. Satisfy its `R-*`, keep `NG-*` out, validate untrusted input at the
    boundary, and add no speculative plumbing. Run the slice checkpoint.
@@ -100,7 +101,9 @@ These rules apply to every step below and override habit.
    report the slice Blocked.
 7. **Commit the slice.** One commit per slice citing `SL-*` and `R-*`. Keep
    secrets and debug output out. Record commit, files, tests written from,
-   failed-first result, checkpoint, and deviations.
+   failed-first result (`fail -> pass` for new behavior, `characterization:
+   pass -> pass` for a behavior-preserving change), checkpoint, and
+   deviations.
 8. **Self-check the diff.** Read the complete diff and callers. Remove
    unnecessary or duplicate change and confirm scope matches requirements,
    constraints, and a clean tree.
@@ -168,9 +171,11 @@ Blockers; each Major accepted with a recorded reason or scheduled.
 - [ ] Requirements were agreed, or a restated list was confirmed by the user,
       before any test; or intake stopped with the missing item named.
 - [ ] Slice table records `SL-*`, requirement, commit, files, tests written
-      from, failed-first result, checkpoint, and deviations.
-- [ ] Tests failed before code existed; each criterion is Pass, Fail, or
-      Unverified with command and output under the reported head SHA.
+      from, failed-first result labeled new-behavior or characterization,
+      checkpoint, and deviations.
+- [ ] New-behavior tests failed before code existed; characterization tests
+      passed before a behavior-preserving change. Each criterion is Pass, Fail,
+      or Unverified with command and output under the reported head SHA.
 - [ ] Full suite and gates ran, or are "not run" after a focused failure
       with the verdict Not proven; no test was weakened, skipped, or mocked.
 - [ ] Implementation is minimal, one commit per slice, with no `NG-*` work or

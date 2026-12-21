@@ -102,8 +102,10 @@ These rules apply to every step below and override habit.
      existing contract.
    - Write this as a change plan of a few lines.
 5. **Write the tests first.** Translate each `TC-*` in the slice directly:
-   its setup, action, and expected result. Run them and watch them fail for
-   the right reason. Input a person types or another system sends also gets
+   its setup, action, and expected result. For new behavior, run the tests and
+   watch them fail for the right reason; for existing behavior, add passing
+   characterization tests before a behavior-preserving change. Input a person
+   types or another system sends also gets
    a test that a bad value (negative, zero, fractional, non-numeric,
    missing) is rejected, even if no `TC-*` names it. If a `TC-*` is too
    vague to test without guessing, stop and ask it in question form. For a
@@ -130,7 +132,9 @@ These rules apply to every step below and override habit.
 
 ## Rules
 
-- A test that passes before the code exists tests nothing.
+- A test for new behavior that passes before the code exists tests nothing.
+  Characterization tests for existing behavior may pass before a
+  behavior-preserving change.
 - Never weaken an assertion, skip a test, or mock the thing under test to
   get green. If the requirements turn out wrong, stop: a draft is corrected,
   and agreed requirements change only by a recorded, re-approved amendment.
@@ -168,7 +172,8 @@ The answers-to-findings table (step 2) and the slice record (step 9) are in
 Per slice:
 
 - [ ] A change plan listed the files and affected callers before editing.
-- [ ] Tests were written from `TC-*` first, failed first, and pass now.
+- [ ] Tests were written from `TC-*` first; new-behavior tests failed first,
+      and characterization tests passed before the behavior-preserving change.
 - [ ] No assertion was weakened, skipped, or mocked around.
 - [ ] Existing callers work unchanged, or the contract change was approved.
 - [ ] Every hunk traces to the slice's `R-*` or required plumbing, and none

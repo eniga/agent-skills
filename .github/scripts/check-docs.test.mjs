@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
@@ -35,7 +35,13 @@ function validReadme() {
 }
 
 async function runChecker(
-  { readme = validReadme(), contributing, docs = { "guide.md": "# Guide\n" }, skills = ["spine-alpha", "spine-beta"] } = {},
+  {
+    readme = validReadme(),
+    contributing,
+    docs = { "guide.md": "# Guide\n" },
+    skills = ["spine-alpha", "spine-beta"],
+    skillFiles = {},
+  } = {},
 ) {
   const root = await mkdtemp(join(tmpdir(), "check-docs-"));
   try {
@@ -45,6 +51,11 @@ async function runChecker(
     await mkdir(join(root, "docs"), { recursive: true });
     for (const [file, content] of Object.entries(docs)) {
       await writeFile(join(root, "docs", file), content);
+    }
+    for (const [file, content] of Object.entries(skillFiles)) {
+      const path = join(root, "skills", file);
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, content);
     }
     try {
       const { stdout } = await run(process.execPath, [SCRIPT], { cwd: root });
@@ -124,6 +135,26 @@ test("external links and anchors are ignored", async () => {
       "## The lifecycle",
       "See [site](https://example.com/x) and [top](#fixture).\n\n## The lifecycle",
     ),
+  });
+  assert.equal(status, 0);
+});
+
+test("a broken local Markdown link in a skill file fails", async () => {
+  const { status, stderr } = await runChecker({
+    skillFiles: {
+      "spine-alpha/references/guide.md": "See [missing](missing.md).\n",
+    },
+  });
+  assert.equal(status, 1);
+  assert.match(stderr, /skills\/spine-alpha\/references\/guide\.md: broken link missing\.md/);
+});
+
+test("a valid local Markdown link in a skill file passes", async () => {
+  const { status } = await runChecker({
+    skillFiles: {
+      "spine-alpha/SKILL.md": "See [guide](references/guide.md).\n",
+      "spine-alpha/references/guide.md": "# Guide\n",
+    },
   });
   assert.equal(status, 0);
 });

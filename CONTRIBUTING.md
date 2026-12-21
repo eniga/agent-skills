@@ -83,7 +83,7 @@ skill that ships `references/report-templates.md`.
 
 ```bash
 node .github/scripts/check-skills.mjs        # format, budget, contract, self-containment
-node .github/scripts/check-docs.mjs          # README counts/lists, lifecycle coverage, links
+node .github/scripts/check-docs.mjs          # README counts/lists, lifecycle coverage, and local links in docs and skills
 node --test .github/scripts/*.test.mjs       # the checkers' own tests
 npx skills add . --list                      # names and descriptions read well
 ```

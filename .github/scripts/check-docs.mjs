@@ -1,5 +1,5 @@
 // Validates README counts and lists, lifecycle coverage, and local Markdown
-// links in README.md, CONTRIBUTING.md, and docs/ against the skill directories.
+// links in README.md, CONTRIBUTING.md, docs/, and skills/.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -96,6 +96,7 @@ const docs = [
   ...(existsSync("README.md") ? ["README.md"] : []),
   ...(existsSync("CONTRIBUTING.md") ? ["CONTRIBUTING.md"] : []),
   ...markdownFiles("docs"),
+  ...markdownFiles("skills"),
 ];
 for (const file of docs) {
   const text = textOutsideFences(readFileSync(file, "utf8"));
