@@ -20,8 +20,8 @@ commit. **Tests come from the written test criteria, not from finished code.**
 - A review returned findings to answer and fix.
 
 **Not for:** work with no written expectations anywhere; a failing test whose
-cause is unknown (find the cause first); a one-line fix with an obvious test
-(just make it).
+cause is unknown (find the cause first); a typo, comment, or formatting edit
+that changes no behavior (just make it).
 
 ## Inputs
 
@@ -29,7 +29,7 @@ cause is unknown (find the cause first); a one-line fix with an obvious test
 |---|---|---|
 | Agreed requirements `R-*`, `TC-*`, non-goals `NG-*`, amendments `AM-*`, contracts | `.specs/<slug>/spec.md` and its change log, or the conversation | Restate the request as numbered `R-*` and `TC-*`, marked context-sourced, and get them confirmed before writing any test. Stop if no expectations exist anywhere, if the spec is Draft, or if an `AM-*` that touches this slice is PENDING. |
 | Slice order `SL-*` and checkpoints | `.specs/<slug>/plan.md`, or the conversation | One slice: treat the change as `SL-1`. More: stop and get the order decided. |
-| Defect record `D-*` | `.specs/<slug>/defects/D-<n>.md`, or the conversation | Proceed without it. If given, the fix is one slice, its regression test is the `TC-*`, and its expected behavior is the `R-*`. No cause proven: stop. |
+| Defect record `D-*` | `.specs/<slug>/defects/D-<n>.md`, or the conversation | Proceed without it. If given, the fix is one slice, its regression test is the `TC-*`, and its expected behavior is an agreed `R-*`. No cause proven: stop. |
 | Review findings | review report, PR comments, or the conversation | Proceed without them. If given, answer every one (step 2) before editing. |
 | Quality bar `C-*` | `CONSTRAINTS.md` | Proceed with the repository's lint, type, test, and scan setup. |
 
@@ -100,35 +100,47 @@ These rules apply to every step below and override habit.
      whose signature or behavior will change.
    - If two approaches work, take the one that changes fewer lines and no
      existing contract.
-   - Write this as a change plan of a few lines.
-5. **Write the tests first.** Translate each `TC-*` in the slice directly:
+   - Fill in every line of the Change checklist in
+     `references/report-templates.md`, Out of scope included, for all slices.
+5. **Show the checklist and pass the gate,** once, before the first edit.
+   The gate is open only if both are true:
+   - You can quote words that call these requirements confirmed, approved, or
+     agreed, or a yes to this checklist. The request itself, such as "change
+     X to Y", is never that, however clear it is.
+   - The checklist adds nothing they do not name: no amount, rule, or name you
+     chose yourself, extra behavior, dependency, contract change, or change to
+     auth, permissions, data, crypto, or CI/CD.
+
+   If not, edit nothing: end your turn with the full checklist and ask for a yes.
+6. **Write the tests first.** Translate each `TC-*` in the slice directly:
    its setup, action, and expected result. For new behavior, run the tests and
    watch them fail for the right reason; for existing behavior, add passing
    characterization tests before a behavior-preserving change. Input a person
-   types or another system sends also gets
-   a test that a bad value (negative, zero, fractional, non-numeric,
-   missing) is rejected, even if no `TC-*` names it. If a `TC-*` is too
-   vague to test without guessing, stop and ask it in question form. For a
-   defect, the regression test already fails: remove its expected-failure
-   mark and confirm it still does.
-6. **Implement** the least code that makes those tests pass. Follow the
+   types or another system sends also gets a test that a bad value (negative,
+   zero, fractional, non-numeric, missing) is rejected, even if no `TC-*`
+   names it. If a `TC-*` is too vague to test without guessing, stop and ask.
+   For a defect, the regression test already fails: remove its
+   expected-failure mark and confirm it still does.
+7. **Implement** the least code that makes those tests pass. Follow the
    agreed contracts exactly and the conventions of the surrounding code.
    Validate untrusted input at the boundary. If the diff grows past the
-   change plan, stop and re-plan or ask.
-7. **Run the checkpoint.** A red one stops the build:
+   checklist, stop, show the difference, and pass the gate again.
+8. **Run the checkpoint.** A red one stops the build:
    - the slice's new tests;
    - the earlier slices' tests and the regression command;
    - format, lint, type, and security gates that apply;
    - the manual check, if the checkpoint names one.
-8. **Review your own diff.** Every hunk traces to an `R-*` of this slice or
+9. **Review your own diff.** Every hunk traces to an `R-*` of this slice or
    to plumbing it needs, and none builds an `NG-*`. Revert anything else.
    Remove debug output. Confirm no secret, credential, or personal data is
    in the code or the tests.
-9. **Commit the slice alone.** When a plan file is kept, append the slice
-   record from `references/output-templates.md` first so it ships in the same
-   commit.
-10. **Repeat** from step 3 until every slice is done, then report. A green
-   checkpoint proves a slice. Full verification is separate work.
+10. **Commit the slice alone.** When a plan file is kept, append the slice
+    record from `references/output-templates.md` first so it ships in the
+    same commit.
+11. **Repeat** from step 3 until every slice is done, then compare the diff
+    with the checklist and fill in every part of the final report. Its status
+    is Implemented only when every criterion is Pass. One Unverified or Fail,
+    even one this repository cannot check, makes it Partially implemented.
 
 ## Rules
 
@@ -145,7 +157,7 @@ These rules apply to every step below and override habit.
 - A question you asked blocks the slice until the user answers, even
   unattended: never build on its recommended answer, edit source, or commit.
 - "This is obviously needed too" is a question for the user, not a commit.
-  Validating untrusted input (step 5) is never scope creep.
+  Validating untrusted input (step 6) is never scope creep.
 - You wrote the code under review: wanting to contest is not evidence. A
   contest without a citation is a fix or an escalation. Never change a
   finding's severity, and never contest "this is hard to follow".
@@ -153,7 +165,6 @@ These rules apply to every step below and override habit.
 ## Output
 
 Commit message:
-
 ```
 <type>(<slug>): <slice name> (SL-<n>, R-<n>[, R-<m>] | D-<n>)
 
@@ -163,15 +174,14 @@ Tests: <TC-* covered>
 Checkpoint: <command> -> <result>
 Review: <finding #s this fixes>   (only when fixing review findings)
 ```
-
-The answers-to-findings table (step 2) and the slice record (step 9) are in
-`references/output-templates.md`.
+Final report: the Implementation report in `references/report-templates.md`,
+returned in the conversation, or saved to
+`.specs/<slug>/evidence/implementation-<YYYY-MM-DD>.md` (contract rule 8).
 
 ## Verification
 
 Per slice:
-
-- [ ] A change plan listed the files and affected callers before editing.
+- [ ] The checklist was shown, and the gate passed, before the first edit.
 - [ ] Tests were written from `TC-*` first; new-behavior tests failed first,
       and characterization tests passed before the behavior-preserving change.
 - [ ] No assertion was weakened, skipped, or mocked around.
@@ -182,8 +192,8 @@ Per slice:
 - [ ] One commit, carrying `SL-<n>` and `R-<n>`, or `D-<n>` for a defect fix.
 
 Whole build:
-
 - [ ] Every slice is committed and the full suite passes.
 - [ ] Amendments are recorded and re-approved. Follow-ups are listed.
       Every review finding has one answer, and every contest a citation.
-- [ ] The feature is handed off for verification, not declared done.
+- [ ] The report gives every criterion a result with evidence, and hands the
+      feature off for full verification, which is separate work.

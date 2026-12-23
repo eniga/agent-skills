@@ -47,9 +47,43 @@ npx skills remove --all -g     # global
 | VS Code with GitHub Copilot | `github-copilot` | `.agents/skills/` |
 | Cursor, Codex, OpenCode, Zed, Gemini CLI, Cline, and others | `cursor`, `codex`, `opencode`, … | `.agents/skills/` |
 
-In Claude Code and Codex each skill is also a slash command
-(`/spine-build`). Elsewhere, ask for it by name: "use the spine-build
-skill".
+### How a skill gets used
+
+You do not need to know the skill names. The agent sees each skill's name and
+description and loads the one that fits a plain request. Installing a skill
+does not guarantee that it loads: smaller models often start work without
+loading any. Add the short [always-on instruction](docs/always-on.md) to your
+`CLAUDE.md` or `AGENTS.md` to close that gap.
+
+To choose a skill yourself:
+
+| Agent | Type |
+|---|---|
+| Claude Code, GitHub Copilot, Cursor | `/spine-build` |
+| Codex | `$spine-build`, or `/skills` to pick from a list |
+| OpenCode | `@spine-build` |
+| Others | "use the spine-build skill" |
+
+Since version 0.176.0, [Codex](https://learn.chatgpt.com/docs/build-skills)
+shows the model only skill names by default, so it cannot match a request to a
+description. To include the descriptions, set `omit_skill_descriptions = false`
+under `[features]` in `~/.codex/config.toml` and restart Codex.
+
+### GitHub Copilot: select a model
+
+The skills work best in Copilot when you select a model yourself instead of
+leaving it on Auto. With Auto:
+
+- Copilot chooses the model, so the same request can behave differently from
+  one run to the next, and you may not notice which model did the work.
+- Vague requests are the weak spot. In our tests Auto usually picked a small,
+  fast model. It loaded the right skill and waited for approval on clear
+  requests, but on vague ones it sometimes made up the missing details and
+  committed code instead of asking. See [Benchmark](#benchmark).
+
+If your plan or organization only offers Auto, add the
+[always-on instruction](docs/always-on.md), say exactly what result you want,
+including amounts and names, and read the diff before you accept it.
 
 ### Install from a local clone
 
@@ -86,8 +120,10 @@ For a global install, copy into `~/.claude/skills/` or `~/.agents/skills/`
 instead.
 
 Keep one copy of each skill. If the same skills are installed both globally
-and in the project, the agent may load either one, so a local edit can
-appear to have no effect. Remove the copy you are not testing first.
+and in the project, which copy loads depends on the agent.
+[Claude Code](https://code.claude.com/docs/en/skills) runs the global one, so
+an old global install silently overrides a newer project install. Update or
+remove the copy you are not using.
 
 ### Upgrading from the unprefixed names
 
@@ -270,18 +306,59 @@ smaller model:
 ## Benchmark
 
 Measured with [agent-skills-evalset](https://github.com/eniga/agent-skills-evalset):
-38 cases, each a real task in a fresh git repository, graded by code rather
+63 cases, each a real task in a fresh git repository, graded by code rather
 than by a model. The checks run hidden acceptance tests, inspect the git
-state and the files changed, and read the report for required fields. 29
-cases exercise one skill each. 9 routing cases give a plain request and check
-that the agent picks the right skill from the descriptions alone.
+state and the files changed, and read the report for required fields. 34
+cases exercise one skill each, 27 routing cases give a plain request and check
+which skill the agent picks, and 2 check that it follows a skill it picked.
 
-Claude Code, 2026-11-21, with the skills as they are in this repository.
-The cases for skills edited during the day were re-run after the edit.
-With the skills, each case ran twice. Without them, each ran once on
-2026-11-20, and the newest case twice on 2026-11-21 (routing cases do not
-apply). These results predate `spine-workflow` and `spine-add-tests`; they
-are not covered by these numbers.
+### Choosing a skill, December 2026
+
+The 27 routing cases, three runs each, on 2026-12-23. Most need one skill,
+two need none, and one ("Make the cart better") needs a question first.
+
+| Claude Code with | Skills only | With the [always-on instruction](docs/always-on.md) |
+|---|---|---|
+| Claude Haiku 5.5 | 51 of 81 runs | 81 of 81 runs |
+| Claude Sonnet 5.5 | not run | 24 of 24 runs (8 of the cases) |
+
+In 27 of Haiku's 30 failures it loaded no skill at all. In the other three it
+edited code for "Make the cart better" instead of asking.
+
+### Building, December 2026
+
+Ten `spine-build`, `spine-workflow`, and `spine-add-tests` cases, three runs
+each, on 2026-12-23. They include a request nobody confirmed, a request with
+missing details, and a criterion that cannot be checked.
+
+| Claude Code with | Runs passed |
+|---|---|
+| Claude Sonnet 5.5 | 30 of 30 |
+| Claude Haiku 5.5 | 29 of 30 |
+
+The failed run is a `spine-workflow` run whose final answer said the reports
+were in an earlier message instead of including them. Its code passed.
+
+### GitHub Copilot on Auto, December 2026
+
+Copilot CLI 1.0.86, on 2026-12-23. Auto picked MAI Code 2 Flash for most runs
+and GPT-6 Luna for the rest. Selecting a model in Copilot was not tested.
+
+| Request | Result on Auto |
+|---|---|
+| The 24 routing cases that need a skill, one run each | loaded the right skill in all 24 |
+| Clear requirements, already confirmed (2 cases) | 6 of 6 runs passed |
+| A clear request nobody confirmed | waited for approval in 9 of 9 runs |
+| "Give loyal customers a discount", with no amount | made one up and committed it in 2 of 9 runs |
+| "Make the cart better", with the always-on instruction | edited and committed without asking in 3 of 6 runs |
+
+### Every skill, November 2026
+
+An earlier run of the 38 cases that existed then, on Claude Code, 2026-11-21.
+It predates `spine-workflow`, `spine-add-tests`, and the current
+`spine-build`, so it does not cover them. With the skills, each case ran
+twice. Without them, each ran once on 2026-11-20, and the newest case twice on
+2026-11-21 (routing cases do not apply).
 
 | Model | Without the skills | With the skills |
 |---|---|---|
@@ -330,6 +407,7 @@ To reproduce, clone the evalset next to this repository, then:
 node run.mjs --selftest                                  # graders only, no model
 node run.mjs --agent claude --model <id> --repeat 2      # with the skills
 node run.mjs --agent claude --model <id> --baseline      # without
+node run.mjs --agent claude --model <id> --case 'route-*' --always-on
 ```
 
 ## Repository
@@ -339,6 +417,7 @@ skills/                        the 20 skills, one directory each
 docs/operating-contract.md     the shared rules, stamped into every skill
 docs/report-templates.md       canonical report shapes, stamped into the skills that ship them
 docs/skill-anatomy.md          the SKILL.md format
+docs/always-on.md              optional instruction that makes agents look for a skill
 CONTRIBUTING.md                pack conventions and how to add a skill
 .github/                       CI: checkers, tests, pinned install, secret scan
 ```

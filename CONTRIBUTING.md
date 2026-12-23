@@ -30,6 +30,7 @@ conversation) and never names the skill that wrote it.
 | Shared rules | `docs/operating-contract.md` (stamped into skills by `--fix`) |
 | Report templates | `docs/report-templates.md` (stamped into `references/report-templates.md` by `--fix`) |
 | File format | `docs/skill-anatomy.md` |
+| Always-on instruction | `docs/always-on.md` (names no skill) |
 | A skill's steps and output path | that skill's `SKILL.md` |
 
 **IDs are addresses.** Reuse the shapes in the README's ID table. Never
