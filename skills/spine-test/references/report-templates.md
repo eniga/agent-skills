@@ -5,7 +5,30 @@ run `node .github/scripts/check-skills.mjs --fix` to stamp the copy into each
 skill that ships `references/report-templates.md`. Load only the section the
 report needs.
 
+## Change checklist
+
+```markdown
+## Change checklist: <change>
+
+- **Objective:** <what must be true when this is done>
+- **Files in scope:** `<path>`: <why it must change>
+- **Out of scope:** <NG-*, and areas that must stay unchanged>
+- **Reuse:** `<path>`: <existing code used>, or "none found"
+- **Approach:** <the smallest change that meets the requirements>
+- **Risks:** <callers, compatibility, security, data>
+- **Assumptions and questions:** <each with a recommended answer, or "none">
+
+| Requirement | Accepted when | Checked by |
+|---|---|---|
+| R-1 | <TC-U1: observable result> | `<command>` |
+
+**Gate:** open: "<words that say confirmed, approved, agreed, or yes>", nothing added | closed: only the request itself, or <what was added>. Shall I go ahead?
+```
+
 ## Implementation report
+
+`Status: Implemented` needs every in-scope criterion at Pass. Never write Pass
+for a check that was not run.
 
 ```markdown
 # Implementation report: <change>
@@ -13,6 +36,7 @@ report needs.
 > **Date:** <YYYY-MM-DD>
 > **Change:** <branch / PR / range> at `<head sha>`
 > **Requirements:** `<spec path>` | agreed in conversation <date> | stated intent
+> **Gate:** open, confirmed by "<quoted words>" | approved by <name> <date>
 > **Status:** Implemented | Partially implemented | Blocked | Not started
 
 ## Summary
@@ -23,9 +47,15 @@ report needs.
 |---|---|---|---|---|---|---|---|
 | SL-1 | R-1 | `<sha>` | `<paths>` | TC-U1, TC-I2 | fail -> pass | `<command>` -> pass | none |
 
+## Criteria
+| Criterion | Result | Evidence |
+|---|---|---|
+| TC-U1 (R-1) | Pass / Fail / Unverified | `<command>`: <result> |
+
 ## Plan vs actual
 - **Planned files:** `<paths>`
-- **Changed files:** `<paths>`
+- **Changed files:** `<path>`: <why>
+- **Decisions:** <choice made and why, or "none">
 - **Scope left out:** <NG-* or follow-up, or "none">
 
 ## Commands run

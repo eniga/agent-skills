@@ -82,7 +82,17 @@ These rules apply to every step below and override habit.
 2. **Assess before editing.** State verified facts with `path:line` or
    commands, assumptions, the smallest plan, and how each criterion will be
    proven. For an existing diff, list missing or wrong hunks against intent.
-   Flag auth, permissions, data, crypto, dependency, and CI/CD changes.
+   Show it by filling in every line of the Change checklist in
+   `references/report-templates.md`, Out of scope included.
+   The gate is open only if both are true:
+   - You can quote words that call these requirements confirmed, approved, or
+     agreed, or a yes to this checklist. The request itself, such as "change
+     X to Y", is never that, however clear it is.
+   - The checklist adds nothing they do not name: no amount, rule, or name you
+     chose yourself, extra behavior, dependency, contract change, or change to
+     auth, permissions, data, crypto, or CI/CD.
+
+   If not, edit nothing: end your turn with the full checklist and ask for a yes.
 3. **Take the slice order.** A single change is `SL-1`. For more than one
    slice, use the agreed order from the plan or conversation; if none exists,
    stop and ask for it. Pick the next slice whose dependencies are committed
@@ -168,8 +178,8 @@ Blockers; each Major accepted with a recorded reason or scheduled.
 
 ## Verification
 
-- [ ] Requirements were agreed, or a restated list was confirmed by the user,
-      before any test; or intake stopped with the missing item named.
+- [ ] The checklist was shown and its gate was open before any test, or
+      intake stopped with the missing item named.
 - [ ] Slice table records `SL-*`, requirement, commit, files, tests written
       from, failed-first result labeled new-behavior or characterization,
       checkpoint, and deviations.

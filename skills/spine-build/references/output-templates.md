@@ -1,6 +1,6 @@
 # Output templates
 
-Two records this skill produces beyond the commit message. Load the one the
+Two more records this skill produces beyond the commit message. Load the one the
 step needs.
 
 ## Answers to review findings
@@ -16,7 +16,7 @@ Used at step 2, in the conversation or the PR, before any fix:
 
 ## Slice record
 
-Used at step 9, appended to `.specs/<slug>/plan.md` when a plan file is kept.
+Used at step 10, appended to `.specs/<slug>/plan.md` when a plan file is kept.
 Otherwise the commit message is the record.
 
 ```markdown
