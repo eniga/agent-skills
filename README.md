@@ -1,6 +1,6 @@
 # Spine: agent skills for the software lifecycle
 
-20 skills that take an AI coding agent from an unfamiliar repository and a
+21 skills that take an AI coding agent from an unfamiliar repository and a
 vague request to a tested, reviewed, traceable pull request and a release
 that can be undone. Each skill is a short workflow (200 lines at most) with
 inputs, numbered steps, hard rules, an output template, and exit checks.
@@ -29,9 +29,9 @@ Remove only this pack (add `-g` for a global install):
 
 ```bash
 npx skills remove spine-add-tests spine-amend spine-build spine-conform spine-constraints \
-  spine-context spine-design spine-diagnose spine-plan spine-pr spine-project \
-  spine-refine spine-release spine-review spine-simplify spine-spec \
-  spine-story spine-test spine-triage spine-workflow -y
+  spine-context spine-design spine-diagnose spine-orchestrate spine-plan \
+  spine-pr spine-project spine-refine spine-release spine-review spine-simplify \
+  spine-spec spine-story spine-test spine-triage spine-workflow -y
 ```
 
 Remove **every** installed skill, from every pack:
@@ -157,6 +157,7 @@ for one change in one request and delivers all three reports.
 | Stage | Skill | Give it | You get | Move on when |
 |---|---|---|---|---|
 | Whole run | [`spine-workflow`](skills/spine-workflow) | One change request, requirements, constraints | Test report, code review report, implementation report | Open blockers answered; merging stays yours |
+| Any stage | [`spine-orchestrate`](skills/spine-orchestrate) *(if delegating)* | A task with independent parts, or a worker's result to check | Verified, integrated work and an orchestration report | Every subtask has a verdict and the lead ran the checks itself |
 | Orient | [`spine-context`](skills/spine-context) | What you are about to do | A map of `CX-*` facts that cite files, with guesses labelled | Tests were run, every fact cites a file |
 | Orient | [`spine-project`](skills/spine-project) `init` / `list` / `summary` | The repository | `README.md` + `docs/` (`PD-1` … `PD-10`), a drift report, or a brief | A person accepted the set |
 | Orient | [`spine-constraints`](skills/spine-constraints) | Your lint, test, scan, and CI setup | `CONSTRAINTS.md`: `C-*` rules, commands, gates | A person approved it |
@@ -197,6 +198,7 @@ whether it is what was agreed. They answer different questions.
 | Bug fix | `spine-diagnose` → `spine-build` (the `D-*` is the slice) → `spine-test` → `spine-review` → `spine-pr` |
 | Requirement change mid-build | `spine-amend` → rebuild what it names → `spine-test` |
 | Cleanup | `spine-simplify` → `spine-test` → `spine-review` |
+| Large task with independent parts | `spine-orchestrate`, with cheaper workers for the parts |
 | Unfamiliar codebase | `spine-context` first, then any path above |
 
 ## With or without spec files
@@ -303,18 +305,40 @@ smaller model:
 - Keep the human gates. Approval, merge, and release are never the agent's
   call.
 
+## Delegating to cheaper models
+
+[`spine-orchestrate`](skills/spine-orchestrate) keeps the model you selected
+in charge and gives bounded subtasks to lower-cost workers. It names tiers,
+not models. To choose the models, paste the
+[Model tiers table](skills/spine-orchestrate/references/orchestration-templates.md#model-tiers)
+into your `CLAUDE.md` or `AGENTS.md` and fill it in. Without the table, the
+lead picks from the models its worker tool offers, or uses the current one.
+
+- **Claude Code:** the lead can set a model alias on each worker it starts, or
+  you can set `model` and `tools` in a file under `.claude/agents/` and put
+  that agent's name in the table. See
+  [subagents](https://code.claude.com/docs/en/sub-agents).
+- **GitHub Copilot:** a [custom agent](https://docs.github.com/en/copilot/reference/custom-agents-configuration)
+  can set `model` and `tools`. The documentation describes no fallback model,
+  so check which model ran.
+
+A skill is instructions, not a lock. To guarantee that a research worker
+cannot edit, give it an agent file whose `tools` include no edit or shell
+tool. Every worker also loads its own context, so delegating a small task
+costs more than doing it.
+
 ## Benchmark
 
 Measured with [agent-skills-evalset](https://github.com/eniga/agent-skills-evalset):
-63 cases, each a real task in a fresh git repository, graded by code rather
+68 cases, each a real task in a fresh git repository, graded by code rather
 than by a model. The checks run hidden acceptance tests, inspect the git
-state and the files changed, and read the report for required fields. 34
-cases exercise one skill each, 27 routing cases give a plain request and check
+state and the files changed, and read the report for required fields. 38
+cases exercise one skill each, 28 routing cases give a plain request and check
 which skill the agent picks, and 2 check that it follows a skill it picked.
 
 ### Choosing a skill, December 2026
 
-The 27 routing cases, three runs each, on 2026-12-23. Most need one skill,
+The 27 routing cases that existed then, three runs each, on 2026-12-23. Most need one skill,
 two need none, and one ("Make the cart better") needs a question first.
 
 | Claude Code with | Skills only | With the [always-on instruction](docs/always-on.md) |
@@ -338,6 +362,28 @@ missing details, and a criterion that cannot be checked.
 
 The failed run is a `spine-workflow` run whose final answer said the reports
 were in an earlier message instead of including them. Its code passed.
+
+### Delegating, December 2026
+
+Four `spine-orchestrate` cases on Claude Code, 2026-12-23: build two
+independent modules with workers, change one constant, stop for approval, and
+check a worker's false report. Three runs each with the skill, two without.
+
+| Lead model | Without the skill | With the skill |
+|---|---|---|
+| Claude Sonnet 5.6 | 2 of 8 runs | 12 of 12 runs |
+| Claude Haiku 5.5 | 2 of 8 runs | 12 of 12 runs |
+
+- Without the skill, both models edited files for an unapproved request. Both
+  already rejected the false report, so that case shows no gain. Other
+  failures were missing report details.
+- On the two-module task, Sonnet without the skill ran its workers on Sonnet
+  and cost $0.36 and $0.40 a run. With it, the workers ran on Haiku and the
+  runs cost $0.19 each but took longer: 52 to 55 seconds against 37 and 43.
+- On the one-line change no run started a worker, and reading the skill made
+  it cost slightly more. This is one small task of each kind, not a forecast.
+
+Not tested: GitHub Copilot, local models, and the Model tiers table.
 
 ### GitHub Copilot on Auto, December 2026
 
@@ -413,7 +459,7 @@ node run.mjs --agent claude --model <id> --case 'route-*' --always-on
 ## Repository
 
 ```
-skills/                        the 20 skills, one directory each
+skills/                        the 21 skills, one directory each
 docs/operating-contract.md     the shared rules, stamped into every skill
 docs/report-templates.md       canonical report shapes, stamped into the skills that ship them
 docs/skill-anatomy.md          the SKILL.md format
