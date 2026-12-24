@@ -51,12 +51,12 @@ These rules apply to every step below and override habit.
 7. **Ask, do not guess.** If a missing detail would change the result, stop
    and ask one question with a recommended answer. Never approve your own
    work at a human gate. Never run a destructive action without approval.
+   Never commit, push, or open a PR unasked; a yes to a plan is not asking.
 8. **Specs are optional.** If the project keeps specs (`.specs/<slug>/` or
    its own tool), use them. If not, use the same IDs in the conversation,
-   marked *context-sourced*, and carry them into commits and the PR. Never
-   create `.specs/` unasked. Requirements are *agreed* only at
-   `Status: Approved` with an approver, or when the user confirmed a restated
-   list.
+   marked *context-sourced*, and carry them into any commit or PR. Never
+   create `.specs/` unasked. Requirements are *agreed* only when the user
+   confirmed a restated list, or at `Status: Approved` with an approver.
 9. **Finish by reporting.** Show the result, evidence, open items, and
    follow-ups, then stop. Do not start the next stage, unless the skill is
    explicitly a whole workflow the user asked for in one run; then finish
