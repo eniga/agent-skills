@@ -61,12 +61,12 @@ These rules apply to every step below and override habit.
 7. **Ask, do not guess.** If a missing detail would change the result, stop
    and ask one question with a recommended answer. Never approve your own
    work at a human gate. Never run a destructive action without approval.
+   Never commit, push, or open a PR unasked; a yes to a plan is not asking.
 8. **Specs are optional.** If the project keeps specs (`.specs/<slug>/` or
    its own tool), use them. If not, use the same IDs in the conversation,
-   marked *context-sourced*, and carry them into commits and the PR. Never
-   create `.specs/` unasked. Requirements are *agreed* only at
-   `Status: Approved` with an approver, or when the user confirmed a restated
-   list.
+   marked *context-sourced*, and carry them into any commit or PR. Never
+   create `.specs/` unasked. Requirements are *agreed* only when the user
+   confirmed a restated list, or at `Status: Approved` with an approver.
 9. **Finish by reporting.** Show the result, evidence, open items, and
    follow-ups, then stop. Do not start the next stage, unless the skill is
    explicitly a whole workflow the user asked for in one run; then finish
@@ -95,7 +95,7 @@ These rules apply to every step below and override habit.
    If not, edit nothing: end your turn with the full checklist and ask for a yes.
 3. **Take the slice order.** A single change is `SL-1`. For more than one
    slice, use the agreed order from the plan or conversation; if none exists,
-   stop and ask for it. Pick the next slice whose dependencies are committed
+   stop and ask for it. Pick the next slice whose dependencies are done
    and green.
 4. **Write tests first.** Translate each in-scope `TC-*` into setup, action,
    and expected result, plus boundary rejection tests for untrusted input.
@@ -109,14 +109,14 @@ These rules apply to every step below and override habit.
    needs, then rerun its tests. Never weaken, skip, or mock the code under
    test to turn it green. If it cannot go green within the plan, stop and
    report the slice Blocked.
-7. **Commit the slice.** One commit per slice citing `SL-*` and `R-*`. Keep
-   secrets and debug output out. Record commit, files, tests written from,
-   failed-first result (`fail -> pass` for new behavior, `characterization:
-   pass -> pass` for a behavior-preserving change), checkpoint, and
-   deviations.
+7. **Close the slice.** Leave it uncommitted unless the user asked for
+   commits; then make one per slice citing `SL-*` and `R-*`. Keep secrets and
+   debug output out. Record commit or "uncommitted", files, tests written
+   from, failed-first result (`fail -> pass` for new behavior, or
+   `characterization: pass -> pass`), checkpoint, and deviations.
 8. **Self-check the diff.** Read the complete diff and callers. Remove
    unnecessary or duplicate change and confirm scope matches requirements,
-   constraints, and a clean tree.
+   constraints, and no stray files.
 9. **Prove the change, fixing nothing.** Run focused tests first. A focused
    failure stops here: the full suite is "not run" and the verdict is Not
    proven. Otherwise run the full suite and each gate. Every criterion ends
@@ -125,10 +125,10 @@ These rules apply to every step below and override habit.
    "not run (implementation blocked)".
 10. **Code review read-only.** Run it even when the test verdict is Not
     proven; failing or unverified criteria go under Proof. Give a fresh
-    reviewer the diff, requirements, test report, and constraints, never
-    the conversation. Check the full diff and callers for correctness,
-    security, contracts, regressions, and unnecessary change. Findings carry
-    severity, ID, location, and evidence. Make no edits.
+    reviewer the diff with any uncommitted changes, requirements, test
+    report, and constraints, never the conversation. Check the full diff and
+    callers for correctness, security, contracts, regressions, and unnecessary
+    change. Findings carry severity, ID, location, and evidence. Make no edits.
 11. **Write and deliver reports.** Write all three reports to the evidence
     paths or return them in the conversation. Deliver test report first, code
     review report second, implementation report third, or the order asked.
@@ -145,8 +145,8 @@ These rules apply to every step below and override habit.
   re-reviewed run, capped at two rounds when the user allows it.
 - A fresh reviewer receives no conversation. If unavailable, label the review
   same-session and weaker; never hide independence.
-- Reports bind to one head SHA. If code changes after proof or review, rerun
-  the affected checks and reviews.
+- Reports bind to one head SHA plus any uncommitted diff. If code changes after
+  proof or review, rerun the affected checks and reviews.
 - Test verdict is Proven only when every criterion passes and the full suite
   and blocking gates are green; Partially proven when nothing fails but
   something is unverified or not run; Not proven on any failure.
@@ -188,8 +188,8 @@ Blockers; each Major accepted with a recorded reason or scheduled.
       or Unverified with command and output under the reported head SHA.
 - [ ] Full suite and gates ran, or are "not run" after a focused failure
       with the verdict Not proven; no test was weakened, skipped, or mocked.
-- [ ] Implementation is minimal, one commit per slice, with no `NG-*` work or
-      unnecessary change.
+- [ ] Implementation is minimal, with no `NG-*` work or unnecessary change,
+      and nothing was committed unless the user asked for commits.
 - [ ] Code review read the complete diff and callers with fresh context, or
       labels a same-session review weaker; no edits began after review.
 - [ ] Test and review verdicts match their rules; findings and reports follow

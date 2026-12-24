@@ -1,6 +1,6 @@
 ---
 name: spine-build
-description: Implements agreed requirements one slice at a time, with tests first, the smallest diff, and one verified commit per slice. Use when asked to implement, add, build, or change behavior and the expected behavior is stated, even for a small change. Use when the request lists requirements or test criteria, or asks to implement and commit. Use when resuming a build, fixing a defect whose cause is proven, or answering and fixing review findings. Not for diagnosing an unexplained failure.
+description: Implements agreed requirements one slice at a time, with tests first, the smallest diff, and a verified checkpoint per slice. Use when asked to implement, add, build, or change behavior and the expected behavior is stated, even for a small change. Use when the request lists requirements or test criteria, or asks to implement and commit. Use when resuming a build, fixing a defect whose cause is proven, or answering and fixing review findings. Not for diagnosing an unexplained failure.
 ---
 
 # Spine Build
@@ -8,7 +8,7 @@ description: Implements agreed requirements one slice at a time, with tests firs
 ## Overview
 
 Build the plan one slice at a time: tests, then code, then a verified
-commit. **Tests come from the written test criteria, not from finished code.**
+checkpoint. **Tests come from the written test criteria, not from finished code.**
 
 ## When to Use
 
@@ -58,12 +58,12 @@ These rules apply to every step below and override habit.
 7. **Ask, do not guess.** If a missing detail would change the result, stop
    and ask one question with a recommended answer. Never approve your own
    work at a human gate. Never run a destructive action without approval.
+   Never commit, push, or open a PR unasked; a yes to a plan is not asking.
 8. **Specs are optional.** If the project keeps specs (`.specs/<slug>/` or
    its own tool), use them. If not, use the same IDs in the conversation,
-   marked *context-sourced*, and carry them into commits and the PR. Never
-   create `.specs/` unasked. Requirements are *agreed* only at
-   `Status: Approved` with an approver, or when the user confirmed a restated
-   list.
+   marked *context-sourced*, and carry them into any commit or PR. Never
+   create `.specs/` unasked. Requirements are *agreed* only when the user
+   confirmed a restated list, or at `Status: Approved` with an approver.
 9. **Finish by reporting.** Show the result, evidence, open items, and
    follow-ups, then stop. Do not start the next stage, unless the skill is
    explicitly a whole workflow the user asked for in one run; then finish
@@ -74,11 +74,11 @@ These rules apply to every step below and override habit.
 1. **Read** the requirements, non-goals, contracts, slice order, and
    `CONSTRAINTS.md`. Confirm the requirements are agreed; where an approved
    `AM-*` changes an `R-*` or `TC-*`, build its After text. When resuming,
-   find the last `SL-<n>` in `git log` and start at the next one.
+   start after the last `SL-<n>` in `git log`, the plan, or the working tree.
 2. **Answer review findings,** if any, before editing. Give each one answer
    using the table in `references/output-templates.md`:
    - **Fix:** the finding is right. The fix is a slice, tested first like
-     any other, and its commit names the finding.
+     any other, and its record names the finding.
    - **Contest:** the finding is wrong, and you cite a `file:line`, test, or
      recorded decision the reviewer could have read. A finding that asks
      for the opposite of an agreed `R-*` is contested by citing it; only an
@@ -86,7 +86,7 @@ These rules apply to every step below and override habit.
    - **Escalate:** the finding is wrong, but the proof is outside anything
      the reviewer could read, such as a verbal decision. Ask the user.
    - **Decline:** Minor or Nit only, recorded with a reason.
-3. **Pick the next slice.** Its dependencies must be committed with green
+3. **Pick the next slice.** Its dependencies must be done, with green
    checkpoints. If one is missing, stop and name it.
 4. **Find the smallest change, before editing anything.**
    - Read the code path the slice touches, from entry to effect.
@@ -134,9 +134,9 @@ These rules apply to every step below and override habit.
    to plumbing it needs, and none builds an `NG-*`. Revert anything else.
    Remove debug output. Confirm no secret, credential, or personal data is
    in the code or the tests.
-10. **Commit the slice alone.** When a plan file is kept, append the slice
-    record from `references/output-templates.md` first so it ships in the
-    same commit.
+10. **Close the slice.** When a plan file is kept, append the slice record
+    from `references/output-templates.md`. Commit only if the user asked for
+    commits, each slice alone with its record; otherwise leave it uncommitted.
 11. **Repeat** from step 3 until every slice is done, then compare the diff
     with the checklist and fill in every part of the final report. Its status
     is Implemented only when every criterion is Pass. One Unverified or Fail,
@@ -164,7 +164,7 @@ These rules apply to every step below and override habit.
 
 ## Output
 
-Commit message:
+Commit message, only when the user asked for commits:
 ```
 <type>(<slug>): <slice name> (SL-<n>, R-<n>[, R-<m>] | D-<n>)
 
@@ -189,10 +189,10 @@ Per slice:
 - [ ] Every hunk traces to the slice's `R-*` or required plumbing, and none
       builds an `NG-*` or adds a secret or debug output.
 - [ ] The checkpoint passed: new tests, regression, gates, manual check.
-- [ ] One commit, carrying `SL-<n>` and `R-<n>`, or `D-<n>` for a defect fix.
+- [ ] Not committed, or committed as asked with its `SL-*` and `R-*`, or `D-*`.
 
 Whole build:
-- [ ] Every slice is committed and the full suite passes.
+- [ ] Every slice is done and the full suite passes.
 - [ ] Amendments are recorded and re-approved. Follow-ups are listed.
       Every review finding has one answer, and every contest a citation.
 - [ ] The report gives every criterion a result with evidence, and hands the

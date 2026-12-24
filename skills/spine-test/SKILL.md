@@ -23,7 +23,7 @@ failure; a documentation-only change (say there is nothing to run).
 
 | Input | Where | If missing |
 |---|---|---|
-| The change | diff, branch, commit range | Stop. Ask which change is being verified. |
+| The change | diff, branch, commit range, uncommitted changes | Stop. Ask which change is being verified. |
 | Test criteria `TC-*` | `.specs/<slug>/spec.md`, or the conversation | Derive them from the acceptance criteria or from the behaviors the diff adds. Label them yourself and report them as derived. |
 | Quality bar `C-*` | `CONSTRAINTS.md` | Proceed. Report numbers without judging them against a threshold. |
 | Slice records `SL-*` | `.specs/<slug>/plan.md` | Proceed. Scope the focused run from the diff. |
@@ -53,12 +53,12 @@ These rules apply to every step below and override habit.
 7. **Ask, do not guess.** If a missing detail would change the result, stop
    and ask one question with a recommended answer. Never approve your own
    work at a human gate. Never run a destructive action without approval.
+   Never commit, push, or open a PR unasked; a yes to a plan is not asking.
 8. **Specs are optional.** If the project keeps specs (`.specs/<slug>/` or
    its own tool), use them. If not, use the same IDs in the conversation,
-   marked *context-sourced*, and carry them into commits and the PR. Never
-   create `.specs/` unasked. Requirements are *agreed* only at
-   `Status: Approved` with an approver, or when the user confirmed a restated
-   list.
+   marked *context-sourced*, and carry them into any commit or PR. Never
+   create `.specs/` unasked. Requirements are *agreed* only when the user
+   confirmed a restated list, or at `Status: Approved` with an approver.
 9. **Finish by reporting.** Show the result, evidence, open items, and
    follow-ups, then stop. Do not start the next stage, unless the skill is
    explicitly a whole workflow the user asked for in one run; then finish
@@ -120,5 +120,5 @@ only when none were given.
       close it.
 - [ ] Gates that apply were run and recorded.
 - [ ] Regressions are named with a likely cause.
-- [ ] The report leads with failures, names the head commit, and nothing was
-      fixed.
+- [ ] The report leads with failures, names the head commit and any
+      uncommitted changes, and nothing was fixed.

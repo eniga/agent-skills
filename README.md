@@ -168,11 +168,11 @@ for one change in one request and delivers all three reports.
 | Define | [`spine-spec`](skills/spine-spec) *(if you keep specs)* | Story, sketch, design | `spec.md`: contracts, `R-*`, security, `TC-*`, rollback | **A person approved it** |
 | Build | [`spine-plan`](skills/spine-plan) *(if multi-slice)* | Agreed requirements | `SL-*` slices, each with files, checkpoint, rollback position | Every slice delivers a requirement |
 | Build | [`spine-add-tests`](skills/spine-add-tests) | Requested behaviors and target code | Tests at the appropriate level using the existing setup | Focused tests and relevant regressions have recorded results |
-| Build | [`spine-build`](skills/spine-build) | Plan and requirements | One commit per slice, tests written first, smallest diff | Checkpoints and the full suite are green |
+| Build | [`spine-build`](skills/spine-build) | Plan and requirements | Verified slices, tests written first, smallest diff. Commits only if you ask, one per slice | Checkpoints and the full suite are green |
 | Prove | [`spine-test`](skills/spine-test) | The branch | Every `TC-*` as pass / fail / unverified, with command output | The verdict is Proven, or gaps are accepted |
 | Prove | [`spine-review`](skills/spine-review) | The branch or PR | Findings by severity and a verdict | No open Blockers. Runs in a fresh subagent when the agent can start one |
 | Prove | [`spine-conform`](skills/spine-conform) | Diff and requirements | One matrix row per requirement | Nothing is non-conformant |
-| Ship | [`spine-pr`](skills/spine-pr) | Branch and evidence | A PR body with a requirement → commit → test → evidence table | The PR is open. Merging is yours |
+| Ship | [`spine-pr`](skills/spine-pr) | Branch and evidence | A PR body with a requirement → commit → test → evidence table | The PR is open, if you asked for that. Merging is yours |
 | Ship | [`spine-release`](skills/spine-release) | The merged change | Signals checked, rollback rehearsed and timed, go/no-go | The watch window was observed |
 
 `spine-review` asks whether the code is good and safe. `spine-conform` asks
@@ -229,7 +229,8 @@ skill still installs on its own:
 5. **One source of truth (DRY)**: reference, do not copy.
 6. **Secure by default**: no secrets, untrusted input, least privilege,
    pinned dependencies, flagged changes to auth, data, and CI/CD.
-7. **Ask, do not guess**: no self-approval, no unapproved destructive action.
+7. **Ask, do not guess**: no self-approval, no unapproved destructive action,
+   no commit, push, or PR unless you ask for it.
 8. **Specs are optional.**
 9. **Finish by reporting**, then stop; a whole-workflow skill runs its named
    stages in one request and stops at every human gate.

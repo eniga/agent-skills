@@ -34,7 +34,7 @@ for a check that was not run.
 # Implementation report: <change>
 
 > **Date:** <YYYY-MM-DD>
-> **Change:** <branch / PR / range> at `<head sha>`
+> **Change:** <branch / PR / range> at `<head sha>`, clean | with uncommitted changes
 > **Requirements:** `<spec path>` | agreed in conversation <date> | stated intent
 > **Gate:** open, confirmed by "<quoted words>" | approved by <name> <date>
 > **Status:** Implemented | Partially implemented | Blocked | Not started
@@ -45,7 +45,7 @@ for a check that was not run.
 ## Slices
 | Slice | Requirement | Commit | Files changed | Tests written from | Failed first | Checkpoint | Deviations |
 |---|---|---|---|---|---|---|---|
-| SL-1 | R-1 | `<sha>` | `<paths>` | TC-U1, TC-I2 | fail -> pass | `<command>` -> pass | none |
+| SL-1 | R-1 | `<sha>` or uncommitted | `<paths>` | TC-U1, TC-I2 | fail -> pass | `<command>` -> pass | none |
 
 ## Criteria
 | Criterion | Result | Evidence |
@@ -76,7 +76,7 @@ for a check that was not run.
 # Test report: <change>
 
 > **Date:** <YYYY-MM-DD>
-> **Change:** <branch / PR / range> at `<head sha>`
+> **Change:** <branch / PR / range> at `<head sha>`, clean | with uncommitted changes
 > **Criteria from:** spec | agreed in conversation | derived from <source>
 
 ## Summary
@@ -114,7 +114,7 @@ for a check that was not run.
 # Review: <change>
 
 > **Date:** <YYYY-MM-DD>
-> **Change:** <branch / PR / range> at `<head sha>`
+> **Change:** <branch / PR / range> at `<head sha>`, clean | with uncommitted changes
 > **Requirements:** <spec path | agreed in conversation | stated intent only>
 > **Reviewer:** fresh context | same session as the author (fresh review: not run, <reason>)
 > **Round:** 1 | <n>, after <earlier review>
@@ -144,7 +144,7 @@ for a check that was not run.
 ## Proof
 - Changed behavior and failure paths tested: <yes / no, detail>
 - Assertions weakened or skipped: <none / detail>
-- Evidence covers latest commit: <yes / no>
+- Evidence covers latest commit and any uncommitted changes: <yes / no>
 - Still Fail or Unverified: <TC-* list, or "none">
 
 ## Constraints
@@ -161,7 +161,7 @@ for a check that was not run.
 # Conformance: <PR>
 
 > **Date:** <YYYY-MM-DD>
-> **Diff:** <PR / branch> at `<head sha>`
+> **Diff:** <PR / branch> at `<head sha>`, clean | with uncommitted changes
 > **Measured against:** approved spec `<path>` | agreed in conversation <date> | <other>
 > **Scope:** <SL-* in this diff, or "all requirements">
 > **Reviewer:** fresh context | same session as the author (fresh pass: not run, <reason>)

@@ -21,6 +21,9 @@ Load none for a question one file answers or a trivial edit such as a typo.
 
 Before any edit, name the result the user asked for. A request such as "make X
 better" names none: ask one question, end your turn, and edit nothing.
+
+Never commit, push, or open a pull request unless the user asked for it.
+Approving a plan or an edit is not asking. Leave the work uncommitted and say so.
 ```
 
 To check that it works, make a plain request that names no skill and look for

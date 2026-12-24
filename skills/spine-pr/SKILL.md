@@ -54,12 +54,12 @@ These rules apply to every step below and override habit.
 7. **Ask, do not guess.** If a missing detail would change the result, stop
    and ask one question with a recommended answer. Never approve your own
    work at a human gate. Never run a destructive action without approval.
+   Never commit, push, or open a PR unasked; a yes to a plan is not asking.
 8. **Specs are optional.** If the project keeps specs (`.specs/<slug>/` or
    its own tool), use them. If not, use the same IDs in the conversation,
-   marked *context-sourced*, and carry them into commits and the PR. Never
-   create `.specs/` unasked. Requirements are *agreed* only at
-   `Status: Approved` with an approver, or when the user confirmed a restated
-   list.
+   marked *context-sourced*, and carry them into any commit or PR. Never
+   create `.specs/` unasked. Requirements are *agreed* only when the user
+   confirmed a restated list, or at `Status: Approved` with an approver.
 9. **Finish by reporting.** Show the result, evidence, open items, and
    follow-ups, then stop. Do not start the next stage, unless the skill is
    explicitly a whole workflow the user asked for in one run; then finish
@@ -69,7 +69,8 @@ These rules apply to every step below and override habit.
 
 1. **Read** every commit and changed file against the base branch, the
    requirements, the test evidence, and any review verdicts. Confirm the
-   evidence covers the head commit. If it does not, stop.
+   evidence covers the head commit. If it does not, stop. If part of the
+   change is uncommitted, name the files and ask whether to commit them.
 2. **Collect the trace.** For each `R-*`: the commit that built it (slice
    commits carry `SL-<n>` and `R-<n>`), the `TC-*` that prove it, and the
    evidence. A requirement with no commit is Deferred, with a reason and a
@@ -91,8 +92,9 @@ These rules apply to every step below and override habit.
 6. **State risk and rollback:** the mechanism, the trigger, and what happens
    to data the new version wrote.
 7. **Write the description** using Output, for a reviewer who has not seen
-   the work. Open or update the PR with it, unless step 5 stopped
-   publishing.
+   the work. Push, and open or update the PR with it, only if the user
+   asked for that and step 5 did not stop publishing. Otherwise return the
+   description and offer to open the PR.
 8. **Report.** Merging is a human decision.
 
 ## Rules
@@ -162,5 +164,5 @@ secrets, data, dependencies, CI/CD".>
 - [ ] No secret, debug output, or unrelated file is in the diff, or the
       PR was not published and each finding heads the description.
 - [ ] Review status, risk, rollback, and open items are filled in.
-- [ ] The PR description was written and published, or publishing stopped
-      with each finding heading the description. The PR was not merged.
+- [ ] The PR description was written, and published only if the user asked
+      and step 5 found nothing. Nothing was committed unasked or merged.

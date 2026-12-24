@@ -17,7 +17,8 @@ Used at step 2, in the conversation or the PR, before any fix:
 ## Slice record
 
 Used at step 10, appended to `.specs/<slug>/plan.md` when a plan file is kept.
-Otherwise the commit message is the record.
+Otherwise the record is the commit message if the user asked for commits, or
+the Slices table of the final report if not.
 
 ```markdown
 - [x] **SL-<n>: <slice name>**
