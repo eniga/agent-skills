@@ -128,8 +128,8 @@ These rules apply to every step below and override habit.
     reviewer the diff (isolating any unrelated pre-existing dirty files),
     requirements, test report, constraints, and `references/stage-checks.md`,
     never the conversation. Check the full diff and callers across all six
-    review areas, recording `Load assumed:` and any earlier findings. Make
-    no edits.
+    review areas, recording `Load assumed:` and any earlier findings.
+    Findings carry severity, ID, location, and evidence. Make no edits.
 11. **Write and deliver reports.** Write all three reports to the evidence
     paths or return them in the conversation. Deliver test report first, code
     review report second, implementation report third, or the order asked.

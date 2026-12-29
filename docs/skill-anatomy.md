@@ -62,9 +62,9 @@ the step that needs it. Name every such file with its path,
 `references/<file>`: each named file must exist, and each shipped file must
 be named **(CI)**. Report shapes covered by `docs/report-templates.md` share
 one canonical file: edit only that file and run `--fix` to stamp each shipped
-`references/report-templates.md` **(CI)**. Non-canonical conformance verdict
-labels (such as `With gaps` instead of `Conformant with gaps`) fail in both
-`SKILL.md` and `references/` **(CI)**.
+`references/report-templates.md` **(CI)**. On a `**Conformance:**` line, the
+label `With gaps` fails in both `SKILL.md` and `references/`; write
+`Conformant with gaps` **(CI)**. Other labels are not checked.
 
 Every skill honours the same contract so any one can be used alone or in
 place of a missing neighbour: it declares its inputs and what to do without
