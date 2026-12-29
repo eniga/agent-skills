@@ -104,7 +104,8 @@ These rules apply to every step below and override habit.
    only read. Show the plan: requirements numbered `R-1`, `R-2`, each with a
    `TC-*`; out of scope; subtasks with owned files and tiers. The gate is open only if both are true:
    - You can quote words that call these requirements confirmed, approved, or
-     agreed, or a yes to this plan. Asking for workers is never that.
+     agreed, or a yes to this plan. The request itself, such as "change X to
+     Y", or asking for workers is never that, however clear it is.
    - The plan adds nothing they do not name: no amount, rule, extra behavior,
      dependency, contract change, or change to auth, permissions, data,
      crypto, or CI/CD.
@@ -118,7 +119,9 @@ These rules apply to every step below and override habit.
 6. **Run the workers.** Start independent subtasks together, 3 at once at
    most. Start a dependent one only after you accepted what it needs. Two
    workers never own the same file; use separate worktrees only when owned
-   files cannot be kept apart. Keep integration and shared files yourself.
+   files cannot be kept apart (check for uncommitted changes first and remove
+   temporary worktrees after integration). Keep integration and shared files
+   yourself.
 7. **Verify each return yourself.** Read the actual diff or the cited lines,
    and run the tests in this session. Check every criterion, the scope, the
    owned files, and skipped or weakened tests. Mark each return **accepted**,
@@ -135,7 +138,7 @@ These rules apply to every step below and override habit.
     or one that spans modules, get a review from a worker that wrote none of
     it, or label your own review weaker.
 11. **Commit** only if the user asked for commits, one per slice, citing
-    `SL-<n>` or `R-<n>`.
+    `SL-<n>`, `R-<n>`, `AD-<n>`, or `D-<n>`.
 12. **Report.** Copy the Orchestration report from
     `references/orchestration-templates.md` and fill in every heading. Take
     worker usage from each worker's result, which often ends with its token

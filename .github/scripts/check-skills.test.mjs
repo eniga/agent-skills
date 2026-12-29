@@ -106,8 +106,8 @@ async function runChecker(
     }
     let result;
     try {
-      const { stdout } = await run(process.execPath, [SCRIPT, ...args], { cwd: root });
-      result = { status: 0, stdout, stderr: "" };
+      const { stdout, stderr } = await run(process.execPath, [SCRIPT, ...args], { cwd: root });
+      result = { status: 0, stdout, stderr };
     } catch (err) {
       result = { status: err.code, stdout: err.stdout ?? "", stderr: err.stderr ?? "" };
     }
@@ -454,4 +454,41 @@ test("--fix restamps a drifted report template and nothing else", async () => {
   assert.equal(status, 0);
   assert.equal(files["spine-foo"], skill);
   assert.equal(refFiles["spine-foo"]["report-templates.md"], "# Canonical\n");
+});
+
+test("near-max line count emits a warning without failing", async () => {
+  const { status, stderr } = await runChecker({ "spine-foo": padTo(validSkill("spine-foo"), 195) });
+  assert.equal(status, 0);
+  assert.match(stderr, /195 lines \(near max 200\)/);
+});
+
+test("missing Not for emits a warning without failing", async () => {
+  const { status, stderr } = await runChecker({ "spine-foo": validSkill("spine-foo") });
+  assert.equal(status, 0);
+  assert.match(stderr, /description has no `Not for` exclusion/);
+});
+
+test("non-canonical conformance verdict fails", async () => {
+  const text = validSkill("spine-foo").replace(
+    "The thing.",
+    "- **Conformance:** Conformant | With gaps | Non-conformant",
+  );
+  const { status, stderr } = await runChecker({ "spine-foo": text });
+  assert.equal(status, 1);
+  assert.match(stderr, /non-canonical conformance verdict "With gaps"/);
+});
+
+test("non-canonical conformance verdict inside references/ fails", async () => {
+  const { status, stderr } = await runChecker(
+    { "spine-foo": validSkill("spine-foo").replace("Body.", "Load `references/guide.md`.") },
+    {
+      refs: {
+        "spine-foo": {
+          "guide.md": "- **Conformance:** Conformant | With gaps | Non-conformant\n",
+        },
+      },
+    },
+  );
+  assert.equal(status, 1);
+  assert.match(stderr, /references\/guide\.md: uses non-canonical conformance verdict "With gaps"/);
 });

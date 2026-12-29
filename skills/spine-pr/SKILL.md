@@ -1,6 +1,6 @@
 ---
 name: spine-pr
-description: Writes a pull request description that traces each requirement to its commits, tests, and evidence. Use when a tested change is ready to open or update a pull request, or a PR does not show what was built and how it was proven.
+description: Writes a pull request description that traces each requirement to its commits, tests, and evidence. Use when a tested change is ready to open or update a pull request, or a PR does not show what was built and how it was proven. Not for changes with no current test evidence or proposals with no code.
 ---
 
 # Spine PR
@@ -24,10 +24,10 @@ a proposal with no code.
 | Input | Where | If missing |
 |---|---|---|
 | Branch diff | git, against the base branch | Stop. Nothing to describe. |
-| Current test evidence | evidence file, report in the conversation, CI for the head commit | Stop if absent, or older than the latest commit. |
+| Current test evidence | evidence file, report in the conversation, CI for the head commit | Stop if absent, or older than the latest commit. For doc-only changes with no runtime effect, proceed and record `n/a (docs only)`. |
 | Requirements `R-*`, `TC-*`, rollback plan | spec, or the conversation | Proceed from the stated intent and say the PR has nothing to trace to. |
 | Review and conformance verdicts | wherever they live | Proceed. Record "not reviewed" under Open items. |
-| Tasks `T-*`, slices `SL-*` | `tasks.md`, `plan.md` | Proceed without the task column. |
+| Tasks `T-*`, slices `SL-*` | `tasks.md`, `plan.md`, commit messages | Proceed without the task column when no `T-*` exists. |
 
 ## Operating contract
 
@@ -69,8 +69,10 @@ These rules apply to every step below and override habit.
 
 1. **Read** every commit and changed file against the base branch, the
    requirements, the test evidence, and any review verdicts. Confirm the
-   evidence covers the head commit. If it does not, stop. If part of the
-   change is uncommitted, name the files and ask whether to commit them.
+   evidence covers the head commit; if it does not, stop (for doc-only
+   changes with no runtime effect, record `n/a (docs only)` and note which
+   doc checks ran). If part of the change is uncommitted, name the files and
+   ask whether to commit them.
 2. **Collect the trace.** For each `R-*`: the commit that built it (slice
    commits carry `SL-<n>` and `R-<n>`), the `TC-*` that prove it, and the
    evidence. A requirement with no commit is Deferred, with a reason and a
@@ -139,7 +141,7 @@ Plumbing commits: `<sha>`: <what>, or "none"
 
 ## Review
 - **Review:** Approve | Approve with notes | Request changes | not reviewed
-- **Conformance:** Conformant | With gaps | Non-conformant | not run
+- **Conformance:** Conformant | Conformant with gaps | Non-conformant | not run
 - **Accepted findings:** <ID and reason, or "none">
 
 ## Security impact

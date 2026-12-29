@@ -1,6 +1,6 @@
 ---
 name: spine-refine
-description: Breaks a ready story into pointed vertical tasks and drafts proposed requirements. Use when a ready story needs sizing before specification, or sprint planning needs a task breakdown and points.
+description: Breaks a ready story into pointed vertical tasks and drafts proposed requirements. Use when a ready story needs sizing, effort estimates, or story points before specification. Use when sprint planning needs a technical sketch or task breakdown. Not for unready stories, stories that already have a spec, or writing code.
 ---
 
 # Spine Refine
@@ -23,7 +23,7 @@ a spec (plan the build instead); a single task (build it).
 
 | Input | Where | If missing |
 |---|---|---|
-| Ready story with `AC-*` and `NG-*` | `.specs/<slug>/story.md`, a ticket, the conversation | Stop if no outcome or criteria exist anywhere. If the story is thin, size what can be sized and list the rest as unknowns. |
+| Ready story with `AC-*` and `NG-*` | `.specs/<slug>/story.md`, a ticket, the conversation | Stop if no outcome or criteria exist anywhere, or if a triage verdict says Not ready or Blocked. If the story is thin but has some criteria, size what can be sized and list the rest as unknowns. |
 | Repository context | the codebase | Proceed. Mark every estimate that rests on unverified code as assumed. |
 | Pointing scale | team convention | Proceed with 1, 2, 3, 5, 8 and say so. |
 | Iteration capacity | the team, past iterations | Proceed. Report the total, skip step 7, and say capacity was not given. |
@@ -104,6 +104,8 @@ These rules apply to every step below and override habit.
 - Sketch interfaces are hypotheses. Every `assumed` item is a question for
   the spec author.
 - Never shrink the story silently to fit capacity.
+- Continue `R-<n>` and `T-<n>` numbering after any existing entries; never
+  reuse IDs. Mark any 8-point item as a spike or stop to split it.
 
 ## Output
 
@@ -142,11 +144,11 @@ head start for the spec, not a spec.
 ```markdown
 # Tasks: <feature>
 
-> **Slug:** <slug> | **Story:** S-<n> | **Total points:** <sum>
+> **Slug:** <slug> | **Story:** S-<n> | **Date:** <YYYY-MM-DD> | **Total points:** <sum>
 
-| ID | Task | Maps to | Points | Rationale | Depends on |
-|---|---|---|---|---|---|
-| T-1 | <one observable piece> | AC-1 | 2 | <what makes it this size> | None |
+| ID | Task | Type | Maps to | Points | Rationale | Depends on |
+|---|---|---|---|---|---|---|
+| T-1 | <one observable piece> | story / spike | AC-1 | 2 | <what makes it this size> | None |
 
 ## Notes
 - <cut candidates, sequencing constraints, external dependencies>

@@ -116,7 +116,7 @@ for one change in one request and delivers all three reports.
 | Define | [`spine-story`](skills/spine-story) | A raw intent | A story: `AC-*` criteria, `NG-*` non-goals | It has a failure path and a non-goal |
 | Define | [`spine-triage`](skills/spine-triage) | The story | Ready / Not ready / Blocked, with ranked gaps | The verdict is Ready |
 | Define | [`spine-refine`](skills/spine-refine) | The ready story | Draft `R-*` and pointed `T-*` tasks | Every point has a reason |
-| Define | [`spine-design`](skills/spine-design) *(if the approach is open)* | The problem and its constraints | A decision record `AD-*`: options, criteria, trade-offs | Someone other than the author accepted it |
+| Define | [`spine-design`](skills/spine-design) *(if the approach is open)* | The problem and its constraints | A decision record `AD-*`: options, criteria, trade-offs | Someone other than the author accepted it, or a solo maintainer explicitly self-approved it |
 | Define | [`spine-spec`](skills/spine-spec) *(if you keep specs)* | Story, sketch, design | `spec.md`: contracts, `R-*`, security, `TC-*`, rollback | **A person approved it** |
 | Build | [`spine-plan`](skills/spine-plan) *(if multi-slice)* | Agreed requirements | `SL-*` slices, each with files, checkpoint, rollback position | Every slice delivers a requirement |
 | Build | [`spine-add-tests`](skills/spine-add-tests) | Requested behaviors and target code | Tests at the appropriate level using the existing setup | Focused tests and relevant regressions have recorded results |

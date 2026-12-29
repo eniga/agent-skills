@@ -164,16 +164,8 @@ These rules apply to every step below and override habit.
 
 ## Output
 
-Commit message, only when the user asked for commits:
-```
-<type>(<slug>): <slice name> (SL-<n>, R-<n>[, R-<m>] | D-<n>)
-
-<What this slice makes work, in one or two lines.>
-
-Tests: <TC-* covered>
-Checkpoint: <command> -> <result>
-Review: <finding #s this fixes>   (only when fixing review findings)
-```
+Commit message (only when the user asked for commits): use the Commit message
+template in `references/output-templates.md`.
 Final report: the Implementation report in `references/report-templates.md`,
 returned in the conversation, or saved to
 `.specs/<slug>/evidence/implementation-<YYYY-MM-DD>.md` (contract rule 8).

@@ -1,6 +1,6 @@
 ---
 name: spine-story
-description: Turns a feature idea into a tracker-ready story with testable acceptance criteria and non-goals. Use when a feature exists only as an idea, a voice note, or a product request, or a story is too vague to size or specify.
+description: Turns a feature idea into a tracker-ready story with testable acceptance criteria and non-goals. Use when a feature exists only as an idea, a voice note, or a product request, or a story is too vague to size or specify. Not for checking an existing story's readiness, recording a bug with a known reproduction, or writing code.
 ---
 
 # Spine Story
@@ -93,6 +93,9 @@ Readiness check:
 | 5 | Misuse path | If it touches auth, permissions, money, or personal data, an `AC-<n>` covers the denied case. |
 | 6 | Non-goals | At least one `NG-<n>` a reader would otherwise assume is in scope. |
 | 7 | No solution | No stack, endpoints, data models, or file paths outside Context. |
+| 8 | Context sufficient | A spec author can name the systems touched and the constraints. |
+| 9 | Questions bounded | Every open question has an owner, `blocks:`, and a recommended default. |
+| 10 | Size plausible | Fits one iteration, or is explicitly split. |
 
 ## Rules
 
@@ -150,4 +153,4 @@ As a <role>, I want <capability>, so that <outcome>.
 - [ ] A failure path is covered, and a misuse path where check 5 applies.
 - [ ] At least one real `NG-<n>` exists.
 - [ ] No implementation detail appears outside Context.
-- [ ] Every open question has an owner.
+- [ ] Every open question has an owner, `blocks: yes/no`, and a recommended default.

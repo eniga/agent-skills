@@ -19,6 +19,7 @@ const REQUIRED_SECTIONS = [
 const PREFIX = "spine-";
 const MAX_DESCRIPTION = 1024;
 const MAX_LINES = 200;
+const WARN_LINES = 195;
 const CONTRACT_HEADING = "## Operating contract";
 const CONTRACT_PATH = join("docs", "operating-contract.md");
 const REPORT_TEMPLATES_PATH = join("docs", "report-templates.md");
@@ -35,6 +36,7 @@ const reportTemplates = existsSync(REPORT_TEMPLATES_PATH)
   : null;
 
 const errors = [];
+const warnings = [];
 const dirs = readdirSync("skills", { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => d.name);
@@ -76,6 +78,8 @@ for (const dir of dirs) {
     fail(`description is ${description.length} chars (max ${MAX_DESCRIPTION})`);
   else if (!/\bUse when\b/.test(description))
     fail("description states no `Use when` trigger");
+  else if (!/\bNot for\b/.test(description))
+    warnings.push(`${path}: description has no \`Not for\` exclusion`);
 
   // Every references/ file the skill names exists, and every file shipped in
   // references/ is named, so a rename cannot silently break a step.
@@ -118,6 +122,11 @@ for (const dir of dirs) {
     }
     for (const token of unknown) {
       errors.push(`${where}: names unknown skill "${token}" — no skill directory with that name`);
+    }
+    // Canonical verdict enum check: avoid drifting conformance labels across
+    // SKILL.md and shipped references/.
+    if (/\*\*Conformance:\*\*[^\n]*(?<!Conformant )\bWith gaps\b/.test(content)) {
+      errors.push(`${where}: uses non-canonical conformance verdict "With gaps" — use "Conformant with gaps"`);
     }
   };
   scanText(path, text);
@@ -163,6 +172,7 @@ for (const dir of dirs) {
   }
 
   if (lines.length > MAX_LINES) fail(`${lines.length} lines (max ${MAX_LINES})`);
+  else if (lines.length >= WARN_LINES) warnings.push(`${path}: ${lines.length} lines (near max ${MAX_LINES})`);
 
   // Every section is required once, in the documented order.
   const sectionIndexes = REQUIRED_SECTIONS.map((section) =>
@@ -217,6 +227,9 @@ for (const dir of dirs) {
   else modes.forEach((n, i) => within(`Process steps in group ${i + 1}`, n, 1, 12));
 }
 
+if (warnings.length) {
+  console.error(warnings.map((w) => `  ! ${w}`).join("\n"));
+}
 if (errors.length) {
   console.error(errors.map((e) => `  ✗ ${e}`).join("\n"));
   process.exit(1);

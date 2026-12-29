@@ -98,10 +98,10 @@ These rules apply to every step below and override habit.
    stop and ask for it. Pick the next slice whose dependencies are done
    and green.
 4. **Write tests first.** Translate each in-scope `TC-*` into setup, action,
-   and expected result, plus boundary rejection tests for untrusted input.
-   For new behavior, run the tests and watch them fail for the right reason;
-   for existing behavior, add passing characterization tests before a
-   behavior-preserving change.
+   and expected result, plus boundary rejection tests for untrusted input
+   (see `references/stage-checks.md`). For new behavior, run the tests and
+   watch them fail for the right reason; for existing behavior, add passing
+   characterization tests before a behavior-preserving change.
 5. **Implement minimally.** Change only the files needed for the current
    slice. Satisfy its `R-*`, keep `NG-*` out, validate untrusted input at the
    boundary, and add no speculative plumbing. Run the slice checkpoint.
@@ -125,15 +125,18 @@ These rules apply to every step below and override habit.
    "not run (implementation blocked)".
 10. **Code review read-only.** Run it even when the test verdict is Not
     proven; failing or unverified criteria go under Proof. Give a fresh
-    reviewer the diff with any uncommitted changes, requirements, test
-    report, and constraints, never the conversation. Check the full diff and
-    callers for correctness, security, contracts, regressions, and unnecessary
-    change. Findings carry severity, ID, location, and evidence. Make no edits.
+    reviewer the diff (isolating any unrelated pre-existing dirty files),
+    requirements, test report, constraints, and `references/stage-checks.md`,
+    never the conversation. Check the full diff and callers across all six
+    review areas, recording `Load assumed:` and any earlier findings. Make
+    no edits.
 11. **Write and deliver reports.** Write all three reports to the evidence
     paths or return them in the conversation. Deliver test report first, code
     review report second, implementation report third, or the order asked.
-    Record reviewer independence and round. Stop at the merge, approval, or
-    release human gate and list open blockers and follow-ups.
+    These reports are your final message, not a summary of them or a pointer
+    to an earlier message. Record reviewer independence and round. Stop at
+    the merge, approval, or release human gate and list open blockers and
+    follow-ups.
 
 ## Rules
 
@@ -142,7 +145,8 @@ These rules apply to every step below and override habit.
 - Tests come first from `TC-*`. Never weaken, skip, or mock the code under
   test; a red checkpoint or focused failure stops the run forward.
 - No edits once code review begins. Fix findings in a new tested and
-  re-reviewed run, capped at two rounds when the user allows it.
+  re-reviewed run (answer each finding using `references/stage-checks.md`),
+  capped at two automated rounds when the user allows it.
 - A fresh reviewer receives no conversation. If unavailable, label the review
   same-session and weaker; never hide independence.
 - Reports bind to one head SHA plus any uncommitted diff. If code changes after
@@ -160,21 +164,10 @@ These rules apply to every step below and override habit.
 Save to `.specs/<slug>/evidence/implementation-<YYYY-MM-DD>.md`,
 `test-<YYYY-MM-DD>.md`, and `review-<YYYY-MM-DD>.md` when the project keeps
 spec files; otherwise return all three in the conversation (contract rule 8).
-Use the matching section of `references/report-templates.md`. Deliver test
-report, code review report, then implementation report unless asked otherwise.
-
-Severity and verdicts for the code review report:
-
-| Severity | Meaning | Blocks merge |
-|---|---|---|
-| Blocker | Would ship a defect: wrong behavior, security hole, data loss, broken contract, missing required proof. | Yes |
-| Major | A real problem with a workaround, or a serious risk such as an untested failure path. | Unless accepted |
-| Minor | Cheap clarity or health fix. | No |
-| Nit | A preference. | No |
-
-**Approve:** no Blockers, no open Majors. **Approve with notes:** no
-Blockers; each Major accepted with a recorded reason or scheduled.
-**Request changes:** any Blocker, or a Major not accepted.
+Use the matching section of `references/report-templates.md`, and the
+severity and verdict definitions in `references/stage-checks.md`. Deliver
+test report, code review report, then implementation report unless asked
+otherwise.
 
 ## Verification
 

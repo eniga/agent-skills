@@ -29,8 +29,9 @@ description: <What it does, third person>. Use when <trigger>. Use when <trigger
   `spine-` so it cannot collide with another pack **(CI, all three)**.
 - `description`: what the skill does, then at least one `Use when` trigger
   **(CI)**, 1024 characters at most **(CI)**. Add `Not for …` when a
-  neighbouring activity is easily confused with it. Do not summarize the
-  steps: an agent may follow the summary instead of loading the skill.
+  neighbouring activity is easily confused with it (missing `Not for` emits a
+  checker warning). Do not summarize the steps: an agent may follow the
+  summary instead of loading the skill.
 
 The description is the only text an agent sees before deciding to load the
 skill. Write it for routing.
@@ -55,13 +56,15 @@ may have as few as one step.
 | `## Output` | Where the result goes, then the exact template in a code fence, or the `references/` file section that holds it. | as needed |
 | `## Verification` | Exit checklist. Each box is checkable from evidence. | 4 to 10 boxes |
 
-`SKILL.md` is 200 lines at most **(CI)**. Move a template longer than about
-80 lines into `references/` and load it only at the step that needs it.
-Name every such file with its path, `references/<file>`: each named file
-must exist, and each shipped file must be named **(CI)**. Report shapes
-covered by `docs/report-templates.md` share one canonical file: edit only
-that file and run `--fix` to stamp each shipped
-`references/report-templates.md` **(CI)**.
+`SKILL.md` is 200 lines at most **(CI)** (195+ lines emits a warning). Move
+a template longer than about 80 lines into `references/` and load it only at
+the step that needs it. Name every such file with its path,
+`references/<file>`: each named file must exist, and each shipped file must
+be named **(CI)**. Report shapes covered by `docs/report-templates.md` share
+one canonical file: edit only that file and run `--fix` to stamp each shipped
+`references/report-templates.md` **(CI)**. Non-canonical conformance verdict
+labels (such as `With gaps` instead of `Conformant with gaps`) fail in both
+`SKILL.md` and `references/` **(CI)**.
 
 Every skill honours the same contract so any one can be used alone or in
 place of a missing neighbour: it declares its inputs and what to do without

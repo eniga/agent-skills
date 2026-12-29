@@ -1,6 +1,6 @@
 ---
 name: spine-design
-description: Settles a technical approach by comparing real options, including doing nothing, and records the decision and its trade-offs. Use when a change needs an architectural or technology decision, or a spec is blocked because the approach is open.
+description: Settles a technical approach by comparing real options, including doing nothing, and records the decision and its trade-offs. Use when a change needs an architectural or technology decision, or a spec is blocked because the approach is open. Not for obvious reversible choices, product questions, or documenting existing systems.
 ---
 
 # Spine Design
@@ -85,10 +85,11 @@ These rules apply to every step below and override habit.
    design, or reuse what already exists here. State each option's strongest
    argument as its supporter would.
 5. **Evaluate every option against every criterion.** Give evidence: a
-   benchmark, a documented limit, a similar system, a prototype. Mark every
-   judgement that rests on assumption. If a critical one does, stop: list
-   the spike (question, how to answer it, time box) under Open questions
-   and do not choose until it is answered.
+   benchmark, a documented limit, a similar system, a prototype. Score each
+   cell 1–5 (or mark qualitative) and compute the weighted total when weights
+   are numeric. Mark every judgement that rests on assumption. If a critical
+   one does, stop: list the spike (question, how to answer it, time box)
+   under Open questions and do not choose until it is answered.
 6. **Choose.** Name the option and the criteria that decided it. When options
    tie, pick the one that changes less and reuses more. State what you give
    up.
@@ -110,16 +111,20 @@ These rules apply to every step below and override habit.
 ## Output
 
 Save it where the project already keeps designs: `.specs/<slug>/design.md`,
-or `docs/decisions/AD-<n>-<slug>.md` for a repository-wide decision. If
-neither folder exists, return it in the conversation and create no folder
-(contract rule 8). Either way, open with the header block below and keep
-`Status: Proposed`: only a person other than the author may change it.
+or `docs/decisions/AD-<n>-<slug>.md` for a repository-wide decision (pick the
+next unused `AD-<n>` after the highest existing record). If neither folder
+exists, return it in the conversation and create no folder (contract rule 8).
+Either way, open with the header block below and keep `Status: Proposed`:
+only a person other than the author may change it to `Accepted`. A solo
+maintainer may record `Accepted — self-approved (solo maintainer)` only by
+quoting the user's explicit words approving self-approval (never infer it
+from git history).
 
 ```markdown
 # AD-<n>: <the choice made>
 
 > **Date:** <YYYY-MM-DD>
-> **Status:** Proposed | Accepted | Superseded by AD-<n>
+> **Status:** Proposed | Accepted | Accepted — self-approved (solo maintainer) | Superseded by AD-<n>
 > **Deciders:** <names>
 > **Scope:** this feature | this service | repository-wide
 

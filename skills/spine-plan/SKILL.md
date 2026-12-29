@@ -66,7 +66,9 @@ These rules apply to every step below and override habit.
 ## Process
 
 1. **Read** the requirements, test criteria, contracts, rollback plan, tasks,
-   and the code the change touches. Confirm the requirements are agreed.
+   and the code the change touches. Confirm you can quote agreement words or
+   `Status: Approved` with an approver; stop on a Draft spec or any `PENDING`
+   `AM-*` amendment.
 2. **Map the impact.** For each requirement, find the existing files,
    interfaces, and helpers it lands in. List what is reused, what is
    modified, and what must be new. Prefer modifying over adding. Flag every
@@ -76,9 +78,10 @@ These rules apply to every step below and override habit.
    - an interface's provider before its consumers;
    - shared pieces before the things that share them;
    - two components that need each other are one component.
-4. **Cut slices.** Each `SL-<n>` delivers at least one `R-<n>` end to end
-   (code and its tests), is verifiable alone, and fits one focused session.
-   A migration is its own slice.
+4. **Cut slices.** Continue `SL-<n>` numbering after any existing plan entry.
+   Each `SL-<n>` delivers at least one `R-<n>` end to end (code and its
+   tests), is verifiable alone, and fits one focused session. A migration is
+   its own slice with up, down, and data checks.
 5. **Mark parallelism.** Two slices are parallel only when no dependency
    links them and they touch no file in common.
 6. **Set each checkpoint:** the `TC-*` that must pass, the exact command,
@@ -118,7 +121,7 @@ rule 8).
 ## Slices
 
 ### SL-1: <name>
-- **Delivers:** R-<n>
+- **Delivers:** R-<n>[, T-<n>]
 - **Touches:** `<paths>`
 - **After:** none | SL-<n> | **Parallel with:** SL-<n> or none
 - **Checkpoint:**

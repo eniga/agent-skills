@@ -5,7 +5,7 @@ must follow, the patterns that recur, and the design decisions that are already
 settled, each with its rationale and what would reverse it.
 
 It is not the system inventory — that is `docs/ARCHITECTURE.md`. It is not the
-quality bar — that is `docs/CONSTRAINTS.md`. This document explains the shape a
+quality bar — that is `CONSTRAINTS.md`. This document explains the shape a
 change should take; the other two describe what exists and what must pass.
 
 ```markdown

@@ -1,6 +1,6 @@
 ---
 name: spine-constraints
-description: Writes the project's quality and security bar to CONSTRAINTS.md as numbered rules with commands and gates. Use when a project has no written quality standards, or reviews keep re-arguing them. Use when deciding which checks block a merge.
+description: Writes the project's quality and security bar to CONSTRAINTS.md as numbered rules with commands and gates. Use when a project has no written quality standards, or reviews keep re-arguing them. Use when deciding which checks block a merge. Not for editing a single existing rule, one-off PR exceptions, or checking a change against the bar.
 ---
 
 # Spine Constraints
@@ -75,7 +75,8 @@ These rules apply to every step below and override habit.
 2. **Reuse before adding.** A rule already enforced by a tool is recorded by
    pointing at that tool's config and command. Do not restate its settings
    or set a second threshold.
-3. **Ask for the bar,** one question at a time, with a recommended default:
+3. **Propose the bar** as one table with the recommended defaults below, and
+   ask the user to confirm or change only the rows that differ:
 
    | Area | Question | Recommended default |
    |---|---|---|

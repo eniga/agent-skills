@@ -1,6 +1,6 @@
 ---
 name: spine-diagnose
-description: Finds and proves the cause of a defect with a reproduction and a failing regression test, before any fix. Use when something is broken, wrong, failing, flaky, or behaving unexpectedly, including wrong numbers, totals, or output, and the cause is not yet proven. Use for user reports and requests to look into or investigate a problem, and before editing code to fix a bug.
+description: Finds and proves the cause of a defect with a reproduction and a failing regression test, before any fix. Use when something is broken, wrong, failing, flaky, or behaving unexpectedly, including wrong numbers, totals, or output, and the cause is not yet proven. Use for user reports and requests to look into or investigate a problem, and before editing code to fix a bug. Not for a cause already proven, a missing feature, or verifying a finished change.
 ---
 
 # Spine Diagnose
@@ -78,10 +78,12 @@ These rules apply to every step below and override habit.
    failures in m runs.
 3. **Capture it as a failing test** at the lowest level that shows it. Watch
    it fail with a message that describes the real gap. Then mark it
-   expected-failure citing `D-<n>`, so it still runs and the suite stays
-   green until the fix removes the mark: `xfail`, `test.fails`, or in
-   `node:test`, `test("<name>", { todo: "D-<n>" }, fn)`. Never skip or
-   disable it: a skipped test proves nothing.
+   expected-failure citing `D-<n>`, only with a runner feature that still
+   executes the test: `pytest.mark.xfail`, Jest `test.failing`, Vitest
+   `test.fails`, or `node:test` `test("<name>", { todo: "D-<n>" }, fn)`. Avoid
+   `todo` in runners where it skips execution (such as Jest/Vitest `test.todo`). If
+   the runner has no expected-failure feature, leave the test uncommitted
+   without skipping it and report that clearly. Never skip or disable it.
 4. **Localize it.** Use the cheapest of:
    - bisect the input: which argument or record triggers it;
    - bisect the path: the first point where a value is already wrong;
@@ -131,6 +133,7 @@ Save to `.specs/<slug>/defects/D-<n>.md`, or return it in the conversation
 > **Date:** <YYYY-MM-DD>
 > **Severity:** blocker | major | minor
 > **Status:** cause proven | cause unproven | not reproducible
+> **Commit:** `<head sha>`
 > **Violates:** R-<n> / AC-<n> / TC-<n> / contract / none covered it
 
 ## Gap

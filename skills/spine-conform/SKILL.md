@@ -25,7 +25,7 @@ complexity, or style.
 | Input | Where | If missing |
 |---|---|---|
 | The diff | PR, branch, commit range, uncommitted changes | Stop. Ask which diff. |
-| Agreed requirements `R-*`, `NG-*`, `TC-*`, contracts | `.specs/<slug>/spec.md` and its change log, or the conversation | Use the closest written expectations (story `AC-*`, documented contract) and label the verdict with what it was measured against. Stop if none exist, or if the spec is Draft. |
+| Agreed requirements `R-*`, `NG-*`, `TC-*`, contracts | `.specs/<slug>/spec.md` and its change log, or the conversation | Use the closest written expectations (story `AC-*`, documented contract) and label the verdict with what it was measured against. Stop if none exist, if the spec is Draft, or if a touching `AM-*` is PENDING. |
 | PR scope `SL-*` | plan, PR description, commit messages | Proceed. Treat every agreed `R-*` as in scope and say so. |
 
 ## Operating contract
