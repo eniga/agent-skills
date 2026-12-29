@@ -70,10 +70,11 @@ These rules apply to every step below and override habit.
    tests and gates.
 2. **List every criterion** the change must satisfy and every existing
    behavior it touches. This list is the report's skeleton.
-3. **Run the focused tests:** the narrowest tests for the changed behavior.
-   Record the command and the result. If one fails, stop, report it, and do
-   not run the full suite; the report's Regressions section reads "not run:
-   stopped on a focused failure".
+3. **Run the focused tests:** the narrowest tests for the changed behavior
+   (if the repository has only one test command, run it and note
+   `focused = full suite`). Record the command and the result. If one fails,
+   stop, report it, and do not run the full suite; the report's Regressions
+   section reads "not run: stopped on a focused failure".
 4. **Run the full suite** (unit and integration; end to end when the change
    touches a user-facing flow). A failure the focused run did not show is a
    regression: name the test and the likely interaction. To call a failure

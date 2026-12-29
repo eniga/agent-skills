@@ -1,7 +1,21 @@
 # Output templates
 
-Two more records this skill produces beyond the commit message. Load the one the
-step needs.
+Records this skill produces beyond the final report. Load the one the step
+needs.
+
+## Commit message
+
+Used at step 10, only when the user asked for commits:
+
+```
+<type>(<slug>): <slice name> (SL-<n>, R-<n>[, R-<m>][, T-<n>] | D-<n>)
+
+<What this slice makes work, in one or two lines.>
+
+Tests: <TC-* covered>
+Checkpoint: <command> -> <result>
+Review: <finding #s this fixes>   (only when fixing review findings)
+```
 
 ## Answers to review findings
 
@@ -22,7 +36,7 @@ the Slices table of the final report if not.
 
 ```markdown
 - [x] **SL-<n>: <slice name>**
-      Requirements: R-<n>
+      Requirements: R-<n>[, T-<n>]
       Tests written from: TC-U1, TC-I2
       Files changed: <paths> (planned: <paths>)
       Checkpoint: `<command>` -> <result>

@@ -104,7 +104,7 @@ as a hazard.
 
 ## Related documents
 
-- `docs/CONSTRAINTS.md` — the checks that must pass before this deploy is allowed
+- `CONSTRAINTS.md` — the checks that must pass before this deploy is allowed
 - `docs/DEVELOPMENT.md` — the local loop that precedes it
 - `docs/PLAN.md` — what is scheduled to ship next
 ```

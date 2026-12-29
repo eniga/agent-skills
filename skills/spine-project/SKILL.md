@@ -1,6 +1,6 @@
 ---
 name: spine-project
-description: Writes or audits a project's documentation set (README and docs/) from repository evidence. Use when a project has no docs/ set, or documentation no longer matches the code. Use when asked to initialize, list, or summarize project documentation.
+description: Writes or audits a project's documentation set (README and docs/) from repository evidence. Use when a project has no docs/ set, or documentation no longer matches the code. Use when asked to initialize, list, or summarize project documentation. Not for editing a single doc, recording one design decision, or writing change specs.
 ---
 
 # Spine Project
@@ -87,9 +87,9 @@ These rules apply to every step below and override habit.
    container and infrastructure files. Record exact versions and commands
    with their source file.
 3. **Classify each existing document:** absent (write it), current (leave it
-   and cite it), or stale (refresh it as a visible diff). A root `README.md`,
-   `CONSTRAINTS.md`, or `ARCHITECTURE.md` is authoritative: the `docs/` entry
-   becomes a pointer, not a copy.
+   and cite it), or stale (show a visible diff before refreshing it). A root
+   `README.md`, `CONSTRAINTS.md`, or `ARCHITECTURE.md` is authoritative: the
+   `docs/` entry becomes a pointer, not a copy.
 4. **Run the project:** install, build, test, start. Record each command, its
    result, and its duration.
 5. **Trace one real path** end to end through the code, with a file at each
@@ -113,12 +113,11 @@ These rules apply to every step below and override habit.
 
 ### Mode: list
 
-1. Find the docs home and list every document in it, plus root docs.
-2. Parse each doc header.
-3. Detect drift: `git diff --stat <commit>..HEAD -- <Reads paths>`. A
-   document whose subject changed after its last-verified commit is stale,
-   whatever its status says.
-4. Print the table. Write nothing and fix nothing.
+1. Find the docs home and list every doc header (including root docs).
+2. Run `git diff --stat <commit>..HEAD -- <Reads paths>`. If `<commit>` is
+   missing or `<Reads>` uses globs or prose, resolve real paths first or mark
+   drift `unknown (unverifiable)`. Any changed file makes the doc stale.
+3. Print the table. Write nothing and fix nothing.
 
 ### Mode: summary
 
@@ -143,28 +142,25 @@ These rules apply to every step below and override habit.
 | PD | Path | Owns | Template |
 |---|---|---|---|
 | PD-1 | `README.md` | Front door: what it is, quick start, where next | `references/readme.md` |
-| PD-2 | `docs/README.md` | Index: every document, status, freshness | `references/readme.md` |
+| PD-2 | `docs/README.md` | Index: every document, status, freshness | `references/docs-index.md` |
 | PD-3 | `docs/PRD.md` | Problem, users, capabilities, non-goals | `references/prd.md` |
 | PD-4 | `docs/ARCHITECTURE.md` | Components, structure, data, seams, traced path, hazards | `references/architecture.md` |
 | PD-5 | `docs/DESIGN.md` | Conventions with examples; decisions (`AD-<n>`) | `references/design.md` |
-| PD-6 | `docs/CONSTRAINTS.md` | Quality bar: `C-<n>` rules, commands, gates | `references/constraints.md` |
+| PD-6 | `CONSTRAINTS.md` | Quality bar: `C-<n>` rules, commands, gates | `references/constraints.md` |
 | PD-7 | `docs/PLAN.md` | Milestones, current state, next work | `references/plan.md` |
 | PD-8 | `docs/ROADMAP.md` | Technical now, next, later | `references/roadmap.md` |
 | PD-9 | `docs/DEVELOPMENT.md` | Setup, run, test, debug | `references/development.md` |
 | PD-10 | `docs/DEPLOYMENT.md` | Build, environments, release, rollback | `references/deployment.md` |
 
-Load only the template you are writing. Doc header, opening every document:
-
+Load only the template you write. Doc header opening every document:
 ```markdown
 > **Doc:** PD-<n>
-> **Status:** Draft | Current | Stale | Superseded by PD-<n> | Not applicable
+> **Status:** Draft | Approved | Current | Stale | Superseded by PD-<n> | Not applicable
 > **Owner:** <name or role>
 > **Last verified:** <YYYY-MM-DD> against `<commit>` on `<branch>`
 > **Reads:** <paths this document was derived from>
 ```
-
 `list` output:
-
 ```markdown
 | PD | Document | Status | Last verified | Drift since |
 |---|---|---|---|---|
@@ -175,12 +171,15 @@ Not applicable: PD-<n>: <reason from the index>
 Unreadable: <documents with no parseable header>
 ```
 
-`summary` output: one page with a one-paragraph description, then the
-labelled lines `**For:**`, `**Does:**`, `**Built with:**` (citing the
-manifest), `**Run:**`, `**Test:**`, `**State:**`, `**Next:**`, three to five
-sentences on how it works, `**Sources:**` (documents read, or "none; derived
-from code"), and `**Disagreements:**` (where docs and code conflict, or "none
-found"). Use these exact bold labels, so readers can scan them.
+`summary` output (one page, keep bold labels):
+```markdown
+<One-paragraph description of the project.>
+**For:** <users> | **Does:** <capabilities> | **Built with:** <stack (`<manifest>`)>
+**Run:** `<cmd>` | **Test:** `<cmd>` | **State:** <status> | **Next:** <next step>
+<Three to five sentences on how it works.>
+**Sources:** <documents read, or "none; derived from code">
+**Disagreements:** <where docs and code conflict, or "none found">
+```
 
 ## Verification
 

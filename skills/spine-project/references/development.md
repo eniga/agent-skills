@@ -103,7 +103,7 @@ valuable part of the document and the easiest to fake, so keep it real.>
 ## Related documents
 
 - `docs/ARCHITECTURE.md` — where the code you are about to change actually is
-- `docs/CONSTRAINTS.md` — the checks that must pass before a change lands
+- `CONSTRAINTS.md` — the checks that must pass before a change lands
 - `docs/DEPLOYMENT.md` — shipping and rolling back
 ```
 

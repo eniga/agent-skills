@@ -10,6 +10,9 @@
 #
 # Exempt: merges, reverts, fixup!/squash!/amend! commits, and the
 # conventional types docs, chore, ci, build, style, and test.
+# Note: `refactor` is intentionally NOT exempt — a refactor commit must cite
+# the governing SL-<n>, R-<n>, AD-<n>, or D-<n> (or adjust EXEMPT_TYPES if
+# your repository prefers unlinked behavior-preserving refactors).
 #
 # As a git hook (shared with the team through the repository):
 #   mkdir -p .githooks && cp commit-msg.sh .githooks/commit-msg

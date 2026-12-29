@@ -1,6 +1,6 @@
 ---
 name: spine-context
-description: Maps how a repository actually works, with every fact citing a file. Use when starting work in unfamiliar code. Use when a story, spec, plan, or estimate would otherwise rest on assumptions about existing behavior.
+description: Maps how a repository actually works, with every fact citing a file. Use when starting work in unfamiliar code. Use when a story, spec, plan, or estimate would otherwise rest on assumptions about existing behavior. Not for a narrow question one file answers, a repo that does not exist yet, or an area with a current map.
 ---
 
 # Spine Context
@@ -102,7 +102,8 @@ These rules apply to every step below and override habit.
   disagreement as a fact.
 - Map what the purpose needs, deeply. List what you skipped under Not
   surveyed.
-- An empty Inferences table means something is mislabelled as a fact.
+- Usually at least one inference exists; if the Inferences table is empty,
+  re-check that every listed fact was directly read or run.
 
 ## Output
 

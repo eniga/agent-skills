@@ -71,12 +71,15 @@ These rules apply to every step below and override habit.
    test configs, CI, and `CONSTRAINTS.md`. Record the runner, commands, layout,
    and conventions with file citations.
 2. **Run the baseline** focused tests and relevant existing suite. Record the
-   command and output; if the baseline fails, stop and report rather than
-   attributing the failure to new tests.
+   command and output; if the baseline fails in the target area, stop and
+   report rather than attributing the failure to new tests. If an unrelated
+   suite fails, note it under Open items and proceed only if asked.
 3. **Map each requested behavior** to a test case with setup, action, expected
    observable result, and level. Include invalid input, empty or boundary,
    failure, and authorization cases where applicable. Stop if the expected
-   result is ambiguous.
+   result is ambiguous. If behaviors were inferred rather than quoted from
+   confirmed requirements, present this case list and wait for a yes before
+   editing.
 4. **Choose the lowest suitable level** using `references/test-patterns.md`.
    Reuse the existing runner and helpers. For Playwright or Gherkin, require
    existing setup; otherwise use behavior-driven cases in the current runner.
@@ -104,8 +107,9 @@ These rules apply to every step below and override habit.
   browser install, or CI change without approval.
 - Each test has concrete setup, action, and expected observable result; cover
   relevant failure and boundary cases.
-- Never weaken, skip, disable, or mark `todo` a test to get green; never mock
-  the thing under test.
+- Never weaken, skip, disable, or mark `todo` a test to get green (use
+  runner-executed expected-failure only when proving a diagnosed defect);
+  never mock the thing under test.
 - Playwright and BDD use existing project setup; otherwise write behavior-driven
   tests in the current runner.
 - No secrets, personal data, real credentials, or production side effects in
@@ -117,15 +121,19 @@ These rules apply to every step below and override habit.
 
 Return the changed test files and this report in the conversation (contract
 rule 8). Do not create a report file unless the project already has an evidence
-convention.
+convention. Verdict is **Proven** when every new test and required regression
+check passes, **Partially proven** when nothing fails but a check is unrun,
+and **Not proven** when any test fails.
 
 ```markdown
 ## Test authoring report: <scope>
 
 > **Date:** <YYYY-MM-DD>
+> **Change:** <branch / PR / range> at `<head sha>`, clean | with uncommitted changes
 > **Scope:** <requested behaviors>
 > **Test levels:** unit | integration | end to end | Playwright | BDD
 > **Production changes:** none | <approved exception>
+> **Verdict:** Proven | Partially proven | Not proven
 
 ## Tests added
 | Criterion | File | Level | Case | Result |

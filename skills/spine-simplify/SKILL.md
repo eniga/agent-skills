@@ -26,7 +26,7 @@ the repository for anything to improve.
 | Input | Where | If missing |
 |---|---|---|
 | Code to simplify | a named file, function, module, or diff | Stop. Ask what to simplify. |
-| Tests that pin its behavior | the test suite | Stop and write them first (step 1). |
+| Tests that pin its behavior | the test suite | Write characterization tests against current behavior first (step 1). |
 | Thresholds `C-*` | `CONSTRAINTS.md` | Proceed with the checklist in step 3 and say so. |
 
 ## Operating contract
@@ -88,7 +88,7 @@ These rules apply to every step below and override habit.
 5. **Change one concern at a time:** rename, then flatten, then extract.
    Re-run the focused tests after each step.
 6. **Prove nothing changed.** The focused tests pass with no test edited.
-   Then run the wider suite for the area.
+   Then run the wider suite and configured lint or type checks for the area.
 7. **Write the note** using Output, then report.
 
 ## Rules
@@ -102,6 +102,8 @@ These rules apply to every step below and override habit.
   follow-up.
 - If the target is too large for one session, simplify the worst part and
   leave the rest whole. Never stop mid-refactor.
+- If committing under a `refactor:` hook that requires an ID, cite the
+  governing `SL-*`, `R-*`, or `D-*`, or ask first.
 
 ## Output
 
@@ -110,12 +112,13 @@ The simplified code, plus this note in the conversation, commit, or PR:
 ```markdown
 ## Simplification: <target>
 
+- **Change:** <branch> at `<head sha>`, clean | with uncommitted changes
 - **Was hard because:** <depth / indirection / duplication / dead code / cleverness / naming>
 - **Changed:** <one line per concern, in order>
 - **Left in place:** <code whose purpose is unknown, and the open question>
 - **Baseline:** `<command>` -> <result>
 - **After:** `<command>` -> <same result, no test edited>
-- **Wider suite:** `<command>` -> <result>
+- **Wider suite and gates:** `<command>` -> <result>
 - **Found, not fixed:** <bugs or missing requirements, or "none">
 - **Follow-ups:** <similar code elsewhere, or "none">
 ```

@@ -1,6 +1,6 @@
 ---
 name: spine-release
-description: Proves a merged change is safe to ship and to undo, and records a go or no-go. Use when a merged change is about to be deployed, a release needs a go/no-go with evidence, or the rollback has never been run.
+description: Proves a merged change is safe to ship and to undo, and records a go or no-go. Use when a merged change is about to be deployed, a release needs a go/no-go with evidence, or the rollback has never been run. Not for unmerged code, incidents in progress, or changes with no runtime effect.
 ---
 
 # Spine Release
@@ -97,11 +97,13 @@ These rules apply to every step below and override habit.
 7. **Make the call:**
    - **GO:** every check passes or is n/a under the blast-radius rule.
    - **GO WITH CONDITIONS:** every blocker passes; named non-blocking gaps
-     each have an owner and a due date. Conditions come only from gaps
-     outside RL-1 to RL-8, such as a derived observability plan, a handed-over
-     watch, or deploy execution handed to someone with access. A check you
-     did not run passes only on the access-holder's evidence, named in its
-     Evidence row; otherwise the blocker fails and the verdict is NO-GO.
+     each have an owner and a due date. Conditions cover only items outside
+     RL-1 to RL-8 (for example, a handed-over watch, deploy execution handed
+     to someone with access, or follow-up enrichment beyond minimum required
+     signals). If a required signal is missing, RL-3, RL-4, or RL-5 fails and
+     the verdict is NO-GO. A check you did not run passes only on the
+     access-holder's evidence, named in its Evidence row; otherwise the
+     blocker fails and the verdict is NO-GO.
    - **NO-GO:** any blocker fails: no rehearsed rollback, a promised signal
      missing, an alert routed to nobody, stale or failing evidence, a
      failed security gate.
@@ -121,61 +123,19 @@ These rules apply to every step below and override habit.
   it".
 - "Nothing changed" during the watch is a result. Record it.
 - Scale the checks to the blast radius, not to the size of the diff. A
-  check is n/a only when the release has nothing it applies to, and its
-  Evidence says what is absent. The rollback check is never n/a.
+  check is n/a only when the release has nothing it applies to (for example,
+  a library or CLI package with no deployed service, staging server, or
+  alerts marks RL-3 to RL-5 n/a), and its Evidence says what is absent. The
+  rollback check (for example, yanking, deprecating, or releasing a revert
+  version) is never n/a.
 - You never decide GO alone and never deploy to production without explicit
   approval.
 
 ## Output
 
 Save to `.specs/<slug>/evidence/release-<YYYY-MM-DD>.md`, or return it in the
-conversation and the deploy ticket (contract rule 8).
-
-```markdown
-# Release: <what is shipping>
-
-> **Date:** <YYYY-MM-DD>
-> **Version / commits:** <tag or range>
-> **Requirements:** R-<n>
-> **Decision:** GO | GO WITH CONDITIONS | NO-GO
-> **Decided by:** <name>
-> **Shipped despite NO-GO:** <name>, or none
-
-## Scope
-<What deploys, with migrations, flags, contract, permission, and
-configuration changes called out.>
-
-## Checks
-| ID | Check | Blocker | Result | Evidence |
-|---|---|---|---|---|
-| RL-1 | Test evidence current for the merge commit | yes | Pass | <report or CI run> |
-| RL-2 | CI and security gates green on the shipped commit | yes | Pass | <link> |
-| RL-3 | Promised logs emit | yes | Pass | <line seen in staging> |
-| RL-4 | Promised metrics report | yes | Pass | <query and value> |
-| RL-5 | Alerts: condition, threshold, route | yes | Fail | <no route> |
-| RL-6 | Rollback rehearsed and timed | yes | Pass | <mechanism, duration> |
-| RL-7 | Data consequences of rollback known | yes | Pass | <summary> |
-| RL-8 | Watch plan with thresholds | yes | Pass | below |
-
-## Rollback
-- **Mechanism:** <flag / revert / down migration>
-- **Rehearsed:** <where, when>, took <duration>
-- **Trigger:** <signal and threshold>
-- **Data consequences:** <what happens to new-version data>
-- **Cannot be undone:** <effects, or "none">
-
-## Watch plan
-| Signal | Normal | Roll back if | Window |
-|---|---|---|---|
-
-## Outcome
-- **Deployed:** <timestamp>
-- **Observed:** <each signal's readings>
-- **Result:** held | rolled back (<trigger, duration, data outcome>)
-
-## Conditions and follow-ups
-- <gap> | owner: <name> | due: <date>, or "none"
-```
+conversation and the deploy ticket (contract rule 8). Load and follow the
+template in `references/release-template.md`.
 
 ## Verification
 

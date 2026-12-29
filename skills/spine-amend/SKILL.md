@@ -1,6 +1,6 @@
 ---
 name: spine-amend
-description: Changes agreed requirements under control, with re-approval and a list of what the change invalidates. Use when requirements change after they were agreed, or the build shows the spec is wrong. Use when scope is added or dropped mid-build.
+description: Changes agreed requirements under control, with re-approval and a list of what the change invalidates. Use when requirements change after they were agreed, or the build shows the spec is wrong. Use when scope is added or dropped mid-build. Not for unapproved drafts, wording-only fixes, or new separately shippable outcomes.
 ---
 
 # Spine Amend
@@ -95,8 +95,11 @@ These rules apply to every step below and override habit.
    - merged code implementing the old behavior, and whether it stays or is
      reverted.
 6. **Get re-approval.** Scope and contract changes need the approval the
-   original needed, from someone other than the author. Corrections and
-   clarifications need an approver's acknowledgement. Record name and date.
+   original needed, from someone other than the author. A solo maintainer may
+   record `Self-approved (solo maintainer)` only by quoting the user's
+   explicit words approving self-approval (never infer it from git history).
+   Corrections and clarifications need an approver's acknowledgement. Record
+   name and date. If no approval is given yet, stop with `Approved by: PENDING`.
 7. **Apply it.** With a spec file: update the body so it reads as the current
    requirements, and append the record to its `## Change log`. Without one:
    restate the full current list in the conversation with the record under
@@ -106,7 +109,10 @@ These rules apply to every step below and override habit.
 ## Rules
 
 - Never renumber, reuse, or delete an ID.
-- The party who wants the change does not approve it.
+- The party who wants the change does not approve it (except a solo maintainer
+  whose explicit approval words are quoted in `Self-approved (solo maintainer)`).
+- Number `AM-<n>` sequentially after the highest existing `AM-*` in the change
+  log; if none exists, start at `AM-1`.
 - A small change to a contract can break every consumer. Classify by effect,
   not by size.
 - Tests asserting the old expectation are listed as must-rewrite, never left
@@ -167,5 +173,6 @@ header block below and keep every `>` line, including `Type:` and
 - [ ] Every added or changed `R-*` had its `TC-*` revisited.
 - [ ] The invalidation table covers slices, tests, evidence, estimates,
       design decisions, and merged code, or says what was not checked.
-- [ ] Re-approval names a person other than the author, with a date.
+- [ ] Re-approval names a person other than the author with a date, or quotes
+      a solo maintainer's explicit self-approval (or stays `PENDING`).
 - [ ] The current requirements read as one coherent list.

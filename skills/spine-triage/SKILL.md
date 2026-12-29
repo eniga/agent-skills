@@ -1,6 +1,6 @@
 ---
 name: spine-triage
-description: Judges whether a story is ready to size and specify, and returns Ready, Not ready, or Blocked with ranked gaps. Use when a story needs a readiness check before refinement or specification, or keeps stalling and nobody can say why.
+description: Judges whether a story is ready to size and specify, and returns Ready, Not ready, or Blocked with ranked gaps. Use when a story needs a readiness check before refinement or specification, or keeps stalling and nobody can say why. Not for writing a missing story or fixing the gaps it finds.
 ---
 
 # Spine Triage
@@ -132,6 +132,14 @@ title and intent: yes | no, how.>
 ### Checklist
 - [x] 1. Single outcome: <reason>
 - [ ] 2. User story complete: <reason>
+- [x] 3. Criteria exist: <reason>
+- [ ] 4. Criteria testable: <reason>
+- [ ] 5. Failure and misuse covered: <reason, or n/a: no auth/money/data>
+- [ ] 6. Non-goals present: <reason>
+- [ ] 7. No implementation: <reason>
+- [ ] 8. Context sufficient: <reason>
+- [ ] 9. Questions bounded: <reason>
+- [ ] 10. Size plausible: <reason>
 
 ### Notes
 <Risks, related stories, prior art. Not gaps.>

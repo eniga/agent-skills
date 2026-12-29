@@ -1,4 +1,4 @@
-# Template: quality bar (`docs/CONSTRAINTS.md`)
+# Template: quality bar (`CONSTRAINTS.md`)
 
 Owns **what must pass before a change lands**: named rules with thresholds, the
 command that checks each one, and the gate it runs at. This is the document a
@@ -7,22 +7,24 @@ reviewer and an agent both read to decide whether a change is acceptable.
 Every rule is checkable and every rule names its command. A rule you cannot
 check is a wish, and wishes do not gate anything.
 
-If a `CONSTRAINTS.md` already exists at the repository root, **it is the
-authoritative bar and this document is not written** — record a pointer to it
-in `docs/README.md` instead of creating a second, conflicting source of truth.
+Canonical location is root `CONSTRAINTS.md` (with `docs/CONSTRAINTS.md` only if
+the project already keeps it there). Never maintain two competing files: if
+one exists, point to it from `docs/README.md` instead of creating a second.
 
 ```markdown
 # Constraints
 
 > **Doc:** PD-6
-> **Status:** Draft | Current | Stale
+> **Status:** Draft | Approved
+> **Approved by:** <name> | **Date:** <YYYY-MM-DD>
 > **Owner:** <name or role>
 > **Last verified:** <YYYY-MM-DD> against `<commit>` on `<branch>`
 > **Reads:** `<lint config>`, `<type-check config>`, `<test config>`, `<ci workflow>`, `<package manifest>`
+> **Applies to:** new changes from <date> (existing code: <retrofit policy>)
 
 ## Rules
 
-| ID | Rule | Threshold | Command | Gate | Block/Warn | Rationale |
+| ID | Rule | Threshold | Command | Gate | Block/Warn | Reason |
 |---|---|---|---|---|---|---|
 | C-1 | <e.g. strict type checking> | <e.g. no untyped escapes outside `legacy/`> | `<command>` | CI | block | <one line> |
 | C-2 | <e.g. test coverage on changed lines> | <e.g. >= 80%> | `<command>` | CI | block | <one line> |
@@ -32,7 +34,11 @@ in `docs/README.md` instead of creating a second, conflicting source of truth.
 
 Every command above must be one that exists in this repository's manifest or CI
 config and that was run while writing this document. A rule whose command does
-not exist yet is recorded as a proposal, not as a rule.
+not exist yet is listed under Not adopted, with no `C-<n>`.
+
+## Not adopted
+<!-- A check with no tool or no threshold is not a rule and gets no C-<n>. -->
+- <check, e.g. code scanning>: <reason>, or "none"
 
 ## Gates
 
@@ -52,26 +58,17 @@ belong only in CI.
 <How a temporary exception is recorded — where it is written, who approves it,
 when it expires. Default: in the change description, approved by a reviewer,
 expires when that change merges.>
-
-## Proposals
-
-| # | Proposed rule | Threshold | Why | Who decides |
-|---|---|---|---|---|
-| 1 | <rule that cannot be enforced yet> | <…> | <…> | <name or role> |
-
-<Everything the current configuration cannot check lives here rather than in the
-rules table, so the bar stays honest about what it actually gates.>
 ```
 
 ## Evidence rules
 
 - Every rule has an ID, a threshold, an exact command, a gate, and a
   block-or-warn verdict.
-- Every threshold carries a one-line rationale, so the next person can argue
+- Every threshold carries a one-line reason, so the next person can argue
   with the reason instead of the number.
 - No rule duplicates a linter config with a different number: the config is the
   mechanism, this document is the decision.
 - No performance or size budget without a measured baseline and the command
-  that produced it; until then it is a proposal.
+  that produced it; until then it lives under Not adopted.
 - Rules apply to new changes; retrofitting the bar onto existing code is a
   separate, explicit decision, recorded with a date.
