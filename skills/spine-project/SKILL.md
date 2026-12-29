@@ -174,11 +174,12 @@ Unreadable: <documents with no parseable header>
 `summary` output (one page, keep bold labels):
 ```markdown
 <One-paragraph description of the project.>
-**For:** <users> | **Does:** <capabilities> | **Built with:** <stack (`<manifest>`)>
-**Run:** `<cmd>` | **Test:** `<cmd>` | **State:** <status> | **Next:** <next step>
+- **For:** <users> | **Does:** <capabilities> | **Built with:** <stack (`<manifest>`)>
+- **Run:** `<cmd>` | **Test:** `<cmd>` | **State:** <status> | **Next:** <next step>
+
 <Three to five sentences on how it works.>
-**Sources:** <documents read, or "none; derived from code">
-**Disagreements:** <where docs and code conflict, or "none found">
+- **Sources:** <documents read, or "none; derived from code">
+- **Disagreements:** <where docs and code conflict, or "none found">
 ```
 
 ## Verification

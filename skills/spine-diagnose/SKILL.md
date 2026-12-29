@@ -176,7 +176,8 @@ Code defect | Specification defect | Test defect, because <why>
 - [ ] The reproduction command and output are recorded, or non-reproduction
       is reported.
 - [ ] A test fails because of this defect, was seen failing, and is
-      marked expected-failure citing `D-<n>`, so the suite still passes.
+      marked expected-failure citing `D-<n>`, so the suite still passes; or,
+      if the runner has no such feature, is left uncommitted and reported.
 - [ ] Every hypothesis is recorded with its check and result.
 - [ ] The cause names a location and explains symptom, conditions, and rate.
 - [ ] The defect is classified and the blast radius was searched.

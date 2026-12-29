@@ -134,7 +134,7 @@ title and intent: yes | no, how.>
 - [ ] 2. User story complete: <reason>
 - [x] 3. Criteria exist: <reason>
 - [ ] 4. Criteria testable: <reason>
-- [ ] 5. Failure and misuse covered: <reason, or n/a: no auth/money/data>
+- [ ] 5. Failure and misuse covered: <failure: reason; denied case: reason, or n/a: no auth, permissions, money, or personal data>
 - [ ] 6. Non-goals present: <reason>
 - [ ] 7. No implementation: <reason>
 - [ ] 8. Context sufficient: <reason>

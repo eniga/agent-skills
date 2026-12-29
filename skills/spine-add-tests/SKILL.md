@@ -123,7 +123,9 @@ Return the changed test files and this report in the conversation (contract
 rule 8). Do not create a report file unless the project already has an evidence
 convention. Verdict is **Proven** when every new test and required regression
 check passes, **Partially proven** when nothing fails but a check is unrun,
-and **Not proven** when any test fails.
+and **Not proven** when a new or required regression test fails. An unrelated
+baseline failure the user agreed to proceed past goes under Open items and
+does not change the verdict.
 
 ```markdown
 ## Test authoring report: <scope>

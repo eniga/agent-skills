@@ -86,8 +86,9 @@ These rules apply to every step below and override habit.
    argument as its supporter would.
 5. **Evaluate every option against every criterion.** Give evidence: a
    benchmark, a documented limit, a similar system, a prototype. Score each
-   cell 1–5 (or mark qualitative) and compute the weighted total when weights
-   are numeric. Mark every judgement that rests on assumption. If a critical
+   cell 1 (worst) to 5 (best) and total each option as the sum of
+   weight × score / 100. If a cell can only be judged qualitatively, say so
+   and give no totals. Mark every judgement that rests on assumption. If a critical
    one does, stop: list the spike (question, how to answer it, time box)
    under Open questions and do not choose until it is answered.
 6. **Choose.** Name the option and the criteria that decided it. When options
@@ -125,7 +126,7 @@ from git history).
 
 > **Date:** <YYYY-MM-DD>
 > **Status:** Proposed | Accepted | Accepted — self-approved (solo maintainer) | Superseded by AD-<n>
-> **Deciders:** <names>
+> **Deciders:** <names; if self-approved, the user's words quoted, with the date>
 > **Scope:** this feature | this service | repository-wide
 
 ## Problem
@@ -148,7 +149,8 @@ from git history).
 ## Evaluation
 | Criterion | A | B |
 |---|---|---|
-| <1> | <finding + evidence> | <finding (assumed)> |
+| <1> | <score>: <finding + evidence> | <score>: <finding (assumed)> |
+| **Weighted total** | <total, or "n/a: qualitative"> | <total, or "n/a: qualitative"> |
 
 ## Decision
 **<Option>**, because <deciding criteria>.

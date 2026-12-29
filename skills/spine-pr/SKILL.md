@@ -1,6 +1,6 @@
 ---
 name: spine-pr
-description: Writes a pull request description that traces each requirement to its commits, tests, and evidence. Use when a tested change is ready to open or update a pull request, or a PR does not show what was built and how it was proven. Not for changes with no current test evidence or proposals with no code.
+description: Writes a pull request description that traces each requirement to its commits, tests, and evidence. Use when a tested change is ready to open or update a pull request, or a PR does not show what was built and how it was proven. Not for behavior changes with no current test evidence or proposals with no code.
 ---
 
 # Spine PR
@@ -16,8 +16,8 @@ test, and evidence that covers the latest commit.**
 - A change is built and tested and is ready for a PR.
 - A PR description is missing traceability, or no longer matches the diff.
 
-**Not for:** a change with no current test evidence (get it verified first);
-a proposal with no code.
+**Not for:** a change with no current test evidence (get it verified first),
+unless it is doc-only with no runtime effect; a proposal with no code.
 
 ## Inputs
 
@@ -136,7 +136,7 @@ Plumbing commits: `<sha>`: <what>, or "none"
 
 ## Test evidence
 - **Report:** <link, CI run, or inline summary> for `<head sha>`
-- **Verdict:** Proven | Partially proven | Not proven, copied from the evidence: <gaps>
+- **Verdict:** Proven | Partially proven | Not proven, copied from the evidence: <gaps> | n/a (docs only): <doc checks run>
 - **Full suite:** <result, command, count>
 
 ## Review
@@ -158,7 +158,8 @@ secrets, data, dependencies, CI/CD".>
 
 ## Verification
 
-- [ ] The evidence covers the head commit and its verdict is recorded.
+- [ ] The evidence covers the head commit and its verdict is recorded, or a
+      doc-only change records `n/a (docs only)` and the doc checks run.
 - [ ] Every agreed `R-*` has a row: delivered with commit, `TC-*`, and
       evidence, or Deferred with a reason.
 - [ ] Every commit maps to a requirement or is listed as plumbing.

@@ -99,9 +99,12 @@ These rules apply to every step below and override habit.
    record `Self-approved (solo maintainer)` only by quoting the user's
    explicit words approving self-approval (never infer it from git history).
    Corrections and clarifications need an approver's acknowledgement. Record
-   name and date. If no approval is given yet, stop with `Approved by: PENDING`.
+   name and date. If no approval is given yet, add the record to the change
+   log (or give it in the conversation) with `Approved by: PENDING`, leave the
+   current requirements unchanged, and stop.
 7. **Apply it.** With a spec file: update the body so it reads as the current
-   requirements, and append the record to its `## Change log`. Without one:
+   requirements, and append the record to its `## Change log`, or complete
+   the pending record already there. Without one:
    restate the full current list in the conversation with the record under
    it, and carry the record into the PR body.
 8. **Report.** Do not re-plan, rebuild, or re-test here.
@@ -136,7 +139,8 @@ header block below and keep every `>` line, including `Type:` and
 > **Date:** <YYYY-MM-DD>
 > **Type:** Correction | Clarification | Scope change | Contract change
 > **Trigger:** <what forced this, with evidence>
-> **Approved by:** <name, date> | **Acknowledged by:** <name, date> (correction, clarification) | PENDING
+> **Approved by:** <name, date> | Self-approved (solo maintainer): "<user's words>", <name, date> | PENDING
+> **Acknowledged by:** <name, date> (correction, clarification), or n/a
 
 **Requirements**
 | ID | Change | Before | After |
